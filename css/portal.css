@@ -999,7 +999,7 @@ html:not(.js-reveal) .acc__panel{ height:auto; }
 .upd-tab.is-active::after{ opacity:1; transform:scaleX(1); }
 .upd-panel[hidden]{ display:none; }
 .upd-panel .rel__more{ margin-top:14px; }
-@media (max-width:620px){ .upd-tab{ padding:9px 14px 11px; } }
+@media (max-width:620px){ .upd-tab{ padding:9px 14px 11px; flex:1 1 40%; } }   /* вкладки 2 × 2 */
 
 
 /* ============================================================
@@ -1182,6 +1182,8 @@ html:not(.js-reveal) .gallery .shot{ opacity:1; visibility:visible; transform:no
 .split--gallery{ grid-template-columns:0.82fr 1.18fr; }
 .split--gallery .split__media{ order:2; min-width:0; }
 .split--gallery .split__text{ order:1; }
+/* колонка тексту вузька: повний h-big ламав заголовок на п'ять рядків */
+.split--gallery .split__text .h-big{ font-size:clamp(34px, 3.7vw, 56px); }
 @media (max-width:900px){
     .split--gallery{ grid-template-columns:1fr; }
     .split--gallery .split__media, .split--gallery .split__text{ order:initial; }

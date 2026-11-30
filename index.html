@@ -24,7 +24,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/doladu_256.png">
 <link rel="apple-touch-icon" href="assets/doladu_256.png">
 
-<link rel="stylesheet" href="css/portal.css?v=38">
+<link rel="stylesheet" href="css/portal.css?v=40">
 <script>document.documentElement.className+=" js-reveal";</script>
 </head>
 <body>
@@ -730,7 +730,7 @@
     <!-- ============ BAKE ============ -->
     <section class="narrow" id="bake">
         <div class="container">
-            <div class="split">
+            <div class="split split--gallery">
                 <div class="split__text reveal">
                     <p class="kicker kicker--ok">Bake</p>
                     <h2 class="h-big">From high-poly<br>to <span class="c-gold">finished maps</span>.</h2>
@@ -743,20 +743,36 @@
                         Groups keep a whole FBX apart: Sword_low and Sword_high pair up by name, and each
                         group bakes with its own cage, so a part never bakes into its neighbour.
                     </p>
+                    <p class="body-txt">
+                        Look at the model shaded, grey, in wireframe, with a checker or with the baked
+                        maps on it. Save the mesh in your 3D app and Bake reads it again, groups kept.
+                    </p>
                 </div>
                 <div class="split__media reveal reveal--right">
-                    <figure class="shot">
-                        <img src="assets/shots/3d-view-bake-01.jpg" srcset="assets/shots/3d-view-bake-01-1100.webp 1100w, assets/shots/3d-view-bake-01-1700.webp 1700w, assets/shots/3d-view-bake-01.jpg 2697w" sizes="(max-width: 1000px) 92vw, 42vw" width="2697" height="2073" loading="lazy" decoding="async"
-                             alt="DoLadu Bake window: the low and high models in groups on one side, the bake settings, CHECK and BAKE on the other, and the model between them">
-                        <figcaption><b>Bake</b> — models and groups on the left, settings on the right, the model between them.</figcaption>
-                    </figure>
+                    <div class="gallery">
+                        <figure class="shot">
+                            <img src="assets/shots/3d-view-bake-01.jpg" srcset="assets/shots/3d-view-bake-01-1100.webp 1100w, assets/shots/3d-view-bake-01-1700.webp 1700w, assets/shots/3d-view-bake-01.jpg 2697w" sizes="(max-width: 1000px) 92vw, 42vw" width="2697" height="2080" loading="lazy" decoding="async"
+                                 alt="DoLadu Bake window: a belt model split by a divider, low and high groups on one side, the bake settings, CHECK and BAKE on the other">
+                            <figcaption><b>Groups</b> — low and high paired by name; the divider shows the low-poly on the left, the high-poly on the right.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                            <img src="assets/shots/3d-view-bake-02.jpg" srcset="assets/shots/3d-view-bake-02-1100.webp 1100w, assets/shots/3d-view-bake-02-1700.webp 1700w, assets/shots/3d-view-bake-02.jpg 2698w" sizes="(max-width: 1000px) 92vw, 42vw" width="2698" height="2079" loading="lazy" decoding="async"
+                                 alt="DoLadu Bake window: the low-poly in wireframe and the high-poly in ID colours, with the Output and Maps list open">
+                            <figcaption><b>Maps</b> — wireframe on the low, ID colours on the high, every map and its format on the right.</figcaption>
+                        </figure>
+                        <figure class="shot">
+                            <img src="assets/shots/3d-view-bake-03.jpg" srcset="assets/shots/3d-view-bake-03-1100.webp 1100w, assets/shots/3d-view-bake-03-1700.webp 1700w, assets/shots/3d-view-bake-03.jpg 2704w" sizes="(max-width: 1000px) 92vw, 42vw" width="2704" height="2071" loading="lazy" decoding="async"
+                                 alt="DoLadu Bake window after CHECK: groups and model parts coloured by their state, and a report saying what to fix first">
+                            <figcaption><b>Check</b> — groups marked blocked or caution on the model and in the list, with what to fix first.</figcaption>
+                        </figure>
+                    </div>
                 </div>
             </div>
             <div class="fmt fmt--wide reveal" data-delay="1" style="margin-top:clamp(30px,5vw,60px)">
-                <div class="fmt__row"><span class="fmt__k">Maps</span><span class="fmt__v">Normal (tangent space), ambient occlusion, curvature, cavity, ID and height — and colour, roughness, metallic, emissive, opacity and a packed ORM read off the high-poly's own textures. A map with nothing to read is left out and named, the rest are baked.</span></div>
-                <div class="fmt__row"><span class="fmt__k">Cage</span><span class="fmt__v">Auto fit to the high-poly's surface, an offset, a cage painted by hand, or a cage file from 3ds Max, Blender or Marmoset. The rays are drawn on the model: green found the high-poly, red missed, amber hit a back face.</span></div>
+                <div class="fmt__row"><span class="fmt__k">Maps</span><span class="fmt__v">Normal (tangent space), ambient occlusion, curvature, cavity, ID, height, position, world normal, bent normal, thickness and wireframe — and colour, roughness, metallic, emissive, opacity and a packed ORM read off the high-poly's own textures. A map with nothing to read is left out and named, the rest are baked.</span></div>
+                <div class="fmt__row"><span class="fmt__k">Cage</span><span class="fmt__v">Auto fit to the high-poly's surface, an offset, a cage painted by hand, or a cage file from 3ds Max, Blender or Marmoset. Places where it crosses itself are marked red. The rays are drawn on the model: green found the high-poly, red missed, amber hit a back face.</span></div>
                 <div class="fmt__row"><span class="fmt__k">Report</span><span class="fmt__v">Rays that hit, how far the normals lean, the height range, and the reason a normal map came out flat — the numbers to judge a bake by, not a guess.</span></div>
-                <div class="fmt__row"><span class="fmt__k">Output</span><span class="fmt__v">PNG, TIFF (8 / 16 bit or 32-bit float) or EXR, up to 8K, a format and size for each map, and one set of maps per UDIM tile. STOP keeps what was finished.</span></div>
+                <div class="fmt__row"><span class="fmt__k">Output</span><span class="fmt__v">PNG, TIFF (8 / 16 bit or 32-bit float) or EXR, up to 8K, a format and size for each map, your own file suffixes, presets shared by all projects, and a set of maps per UDIM tile or per material. STOP keeps what was finished.</span></div>
             </div>
         </div>
     </section>
@@ -873,11 +889,90 @@
             <div class="upd-tabs reveal" data-delay="2" role="tablist" aria-label="DoLadu versions">
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-103" aria-controls="upd-103" aria-selected="false" data-v="1.0.3"><b>1.0.3</b><span>24 Oct 2026</span></button>
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-103a" aria-controls="upd-103a" aria-selected="false" data-v="1.0.3a"><b>1.0.3a</b><span>12 Nov 2026</span></button>
-                <button class="upd-tab is-active" type="button" role="tab" id="upd-tab-104" aria-controls="upd-104" aria-selected="true" data-v="1.0.4"><b>1.0.4</b><span>15 Nov 2026 · latest</span></button>
+                <button class="upd-tab" type="button" role="tab" id="upd-tab-104" aria-controls="upd-104" aria-selected="false" data-v="1.0.4"><b>1.0.4</b><span>17 Nov 2026</span></button>
+                <button class="upd-tab is-active" type="button" role="tab" id="upd-tab-104a" aria-controls="upd-104a" aria-selected="true" data-v="1.0.4a"><b>1.0.4a</b><span>30 Nov 2026 · latest</span></button>
+            </div>
+
+            <!-- ---------- 1.0.4a ---------- -->
+            <div class="upd-panel" id="upd-104a" role="tabpanel" aria-labelledby="upd-tab-104a">
+                <div class="rel">
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--pink)">Bake</h3>
+                        <ul>
+                            <li>View modes in the corner: shaded, grey, wire, checker and baked. Baked shows the new normal and AO on the low-poly as soon as a bake is done.</li>
+                            <li>Target engine sets the tangent space and the normal map's direction. Your own file suffixes, presets for all projects and texture sets by material.</li>
+                            <li>Auto reload: save a mesh in your 3D app and Bake reads it again, keeping your groups.</li>
+                            <li>Heavy high-polys: big text FBX files read much faster, and the view shows a light copy marked PROXY. The bake itself reads your original.</li>
+                            <li>The cage appears when you ask for it, is much faster on heavy models, and marks red the places where it crosses itself.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
+                        <ul>
+                            <li>Move by tiles or by numbers: any of nine anchor points, width, height and turn, with grow, shrink, fit and pixel snap.</li>
+                            <li>Fit U, V or fill, snap shell and snap points, planar, box, cylindrical and spherical projections, and a margin in Setup.</li>
+                            <li>Packs lay islands over your project's UDIM tiles and can fill them. Undo goes back up to 200 UV steps.</li>
+                        </ul>
+                    </div>
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--warn)">3D View &amp; errors</h3>
+                        <ul>
+                            <li>Models of up to 25 million triangles open as they are (DoLadu asks above that), and the error checks can be skipped — they then read NOT CHECKED.</li>
+                            <li>FBX files get the same polygon checks as OBJ.</li>
+                            <li>PBR map test picks up the maps you have just baked, and keeps your saved materials beside them.</li>
+                            <li>Stretch along one axis with the manual scale gizmo, reset the gizmo, and soften a spot light.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--ok)">Projects &amp; time</h3>
+                        <ul>
+                            <li>Time per asset counts your work in DoLadu too — 3D View, UV and Bake — not only the scene open in your 3D app.</li>
+                            <li>Project health shows the work-mode time of the whole project, and the next break is counted anew after 15 minutes away.</li>
+                            <li>The Delete key works in Project Assets, with the usual confirmation.</li>
+                        </ul>
+                    </div>
+                </div>
+                <details class="rel__more">
+                    <summary><span>Show more of 1.0.4a</span><i aria-hidden="true"></i></summary>
+                    <div class="rel rel--plain">
+                        <div class="rel__col">
+                            <h3 class="rel__h" style="--c:var(--pink)">Bake</h3>
+                            <ul>
+                                <li>A click in the view picks a mesh; every group and mesh has an eye, and high-poly meshes in no group are offered the group of the low-poly they stand on.</li>
+                                <li>Paint the cage, move a separate part, or reset it for one group or all. Fit cage says what changed.</li>
+                                <li>Height is measured from the curved low-poly, so the facets go and the detail stays. Empty texels can be filled.</li>
+                                <li>Check asks about triangles only when you tell it to. Match size is offered when low and high differ in size or place.</li>
+                                <li>Maps are written in the background with no freeze at the end of a bake, and a file that cannot be read says why.</li>
+                                <li>A click on the divider's arrows puts it back in the middle.</li>
+                            </ul>
+                        </div>
+                        <div class="rel__col">
+                            <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
+                            <ul>
+                                <li>Outside selects the islands that lie outside the UDIM tiles.</li>
+                                <li>Fixed: big selections were written only partly, edits now show again right after the editor is reopened, and an OBJ with indented lines kept the wrong UVs.</li>
+                            </ul>
+                            <h3 class="rel__h" style="--c:var(--info)">3D View</h3>
+                            <ul>
+                                <li>Error dots mark only what is too small to see, and the layers appear at once on a turned, scaled or reopened model.</li>
+                                <li>The move gizmo's plane corners stay coloured while you drag.</li>
+                                <li>The view rests under PAUSED while DoLadu is in the background and loads a fresh page after a long rest.</li>
+                                <li>Scene unit reloads the model only when the unit really changes.</li>
+                            </ul>
+                        </div>
+                        <div class="rel__col">
+                            <h3 class="rel__h" style="--c:var(--dim)">Look and feel</h3>
+                            <ul>
+                                <li>A gold TOOL: label before the function that ran; its name and the Inspector's object name can be copied.</li>
+                                <li>Fewer flickers and black flashes; Runtime diagnostics notes a black background if you meet one.</li>
+                            </ul>
+                            <h3 class="rel__h" style="--c:var(--warn)">Video</h3>
+                            <ul>
+                                <li>DoLadu does not include FFmpeg. Features that make or read video need your own copy of it.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <!-- ---------- 1.0.4 ---------- -->
-            <div class="upd-panel" id="upd-104" role="tabpanel" aria-labelledby="upd-tab-104">
+            <div class="upd-panel" id="upd-104" role="tabpanel" aria-labelledby="upd-tab-104" hidden>
                 <div class="rel">
                     <div class="rel__col">
                         <h3 class="rel__h" style="--c:var(--pink)">Bake mode</h3>
@@ -957,6 +1052,11 @@
                                 <li>While the divider moves, both halves stay on screen and the layout zooms with the panel. Every divider glides the same way.</li>
                                 <li>Transform: the popup in named blocks (pivot, world grid, manual transform, rotate 90°, scale, move, history), with BASIC, MEDIUM or BIG grid sizes and the gizmo in the axis colours.</li>
                                 <li>SNAP turns by 15° and scales by 0.1 and keeps the model on the grid.</li>
+                                <li>Alt places and turns the gizmo while the model stays; Ctrl and Shift move in steps of 5 and 10 cm, and a size cage shows width, height and depth.</li>
+                                <li>Scene unit (auto, mm, cm, m) for files that state none, kept per project; an FBX file's unit and up axis are read from the file.</li>
+                                <li>The UV audit finds overlaps by exact geometry and checks big models whole; thin or small triangles no longer read as overlapping.</li>
+                                <li>PBR map test shows curvature, cavity, ID, thickness and position maps on the model.</li>
+                                <li>Vertex counts and FBX error checks match Maya, and the collision mesh checker runs in the background.</li>
                             </ul>
                             <h3 class="rel__h" style="--c:var(--pink)">Moodboard</h3>
                             <ul>
@@ -1262,6 +1362,7 @@
                 <div class="fmt__row"><span class="fmt__k">Storage</span><span class="fmt__v">1.5 GB free — about 950 MB for the program, the rest for project data</span></div>
                 <div class="fmt__row"><span class="fmt__k">Display</span><span class="fmt__v">1280 × 800</span></div>
                 <div class="fmt__row"><span class="fmt__k">Internet</span><span class="fmt__v">Needed to activate your licence, to check it from time to time and to look for updates. Your projects never use it, and if the connection drops DoLadu keeps working for seven days.</span></div>
+                <div class="fmt__row"><span class="fmt__k">Video</span><span class="fmt__v">DoLadu does not include FFmpeg. Features that make or read video need your own copy of it.</span></div>
             </div>
 
             <p class="note note--info reveal" data-delay="3">
