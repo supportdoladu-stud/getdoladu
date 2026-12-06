@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DoLadu — find what breaks the handoff, before the handoff</title>
-<meta name="description" content="Offline Windows QA and cleanup for 3D projects. One scan scores naming, normals, UVs, texel density, textures, pivots and scale — fixes what it can, shows you the rest. Nothing leaves your machine.">
+<title>DoLadu: offline 3D asset QA for Windows (normals, UVs, textures, Unreal)</title>
+<meta name="description" content="DoLadu is offline 3D asset QA for Windows: finds flipped normals, UV overlaps, texel density and texture size problems, checks Unreal readiness, fixes what it can. Nothing leaves your machine.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://getdoladu.com/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getdoladu.com/">
-<meta property="og:title" content="DoLadu — find what breaks the handoff, before the handoff">
+<meta property="og:title" content="DoLadu: offline 3D asset QA for Windows (normals, UVs, textures, Unreal)">
 <meta property="og:description" content="Offline Windows QA and cleanup for 3D projects. One scan, one score, fixes where it can. Nothing leaves your machine.">
 <meta property="og:image" content="https://getdoladu.com/assets/og-doladu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DoLadu — offline QA for 3D projects">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DoLaduSoftware">
 <meta name="twitter:image" content="https://getdoladu.com/assets/og-doladu.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -24,8 +25,72 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/doladu_256.png">
 <link rel="apple-touch-icon" href="assets/doladu_256.png">
 
-<link rel="stylesheet" href="css/portal.css?v=40">
+<link rel="stylesheet" href="css/portal.css?v=41">
 <script>document.documentElement.className+=" js-reveal";</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DoLadu",
+  "url": "https://getdoladu.com/",
+  "description": "DoLadu is offline 3D asset QA for Windows: finds flipped normals, UV overlaps, texel density and texture size problems, checks Unreal readiness, fixes what it can. Nothing leaves your machine.",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.05",
+  "image": "https://getdoladu.com/assets/og-doladu.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Dmytro Pysartsev"
+  },
+  "sameAs": [
+    "https://x.com/DoLaduSoftware"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "One Month Edition",
+      "price": "29.99",
+      "priceCurrency": "EUR",
+      "url": "https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt",
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "29.99",
+        "priceCurrency": "EUR",
+        "unitCode": "MON"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "One Year Edition",
+      "price": "179.99",
+      "priceCurrency": "EUR",
+      "url": "https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt",
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "179.99",
+        "priceCurrency": "EUR",
+        "unitCode": "ANN"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Indie Year Edition (5 seats)",
+      "price": "599.99",
+      "priceCurrency": "EUR",
+      "url": "https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt",
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "599.99",
+        "priceCurrency": "EUR",
+        "unitCode": "ANN"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -53,6 +118,7 @@
             <a href="legal.html">Legal</a>
             <a href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer">Buy</a>
             <a href="mailto:supportdoladu@gmail.com">Support</a>
+            <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer" aria-label="DoLadu on X">X</a>
         </nav>
         <div class="topbar__right">
             <a class="btn btn--primary" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer">Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
@@ -75,8 +141,9 @@
                 Unreal disagrees. Usually the night before handoff.
             </p>
             <p class="lead reveal" data-delay="2">
-                DoLadu scans the whole project in one pass and scores it out of 100 —
-                then fixes what it can in a click and shows you exactly where to look for the rest. It runs on your machine, with the network cable out.
+                Offline checks for 3D assets on Windows: flipped normals, UV overlaps, texel density,
+                texture sizes, Unreal readiness. One pass over the project, a score out of 100, a fix
+                where it can and the exact place to look where it can't.
             </p>
             <div class="hero__cta reveal" data-delay="3">
                 <a class="btn btn--primary" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer">Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
@@ -336,6 +403,10 @@
                         parts as trimesh, a widely used open-source library, bit for bit, in one seventh
                         of the time. Every check runs on one shared weld, so the 3D View, the Inspector
                         and the audit agree with each other.
+                    </p>
+                    <p class="body-txt">
+                        Since 1.05 the 3D View, the UV Editor and Bake are drawn by a native viewport
+                        written in <b>Rust</b>, so much heavier models stay smooth.
                     </p>
                 </div>
                 <div class="split__media reveal reveal--right">
@@ -890,11 +961,89 @@
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-103" aria-controls="upd-103" aria-selected="false" data-v="1.0.3"><b>1.0.3</b><span>24 Oct 2026</span></button>
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-103a" aria-controls="upd-103a" aria-selected="false" data-v="1.0.3a"><b>1.0.3a</b><span>12 Nov 2026</span></button>
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-104" aria-controls="upd-104" aria-selected="false" data-v="1.0.4"><b>1.0.4</b><span>17 Nov 2026</span></button>
-                <button class="upd-tab is-active" type="button" role="tab" id="upd-tab-104a" aria-controls="upd-104a" aria-selected="true" data-v="1.0.4a"><b>1.0.4a</b><span>30 Nov 2026 · latest</span></button>
+                <button class="upd-tab" type="button" role="tab" id="upd-tab-104a" aria-controls="upd-104a" aria-selected="false" data-v="1.0.4a"><b>1.0.4a</b><span>30 Nov 2026</span></button>
+                <button class="upd-tab" type="button" role="tab" id="upd-tab-104b" aria-controls="upd-104b" aria-selected="false" data-v="1.0.4b"><b>1.0.4b</b><span>1 Dec 2026</span></button>
+                <button class="upd-tab is-active" type="button" role="tab" id="upd-tab-105" aria-controls="upd-105" aria-selected="true" data-v="1.0.5"><b>1.0.5</b><span>6 Dec 2026 · latest</span></button>
+            </div>
+
+            <!-- ---------- 1.0.5 ---------- -->
+            <div class="upd-panel" id="upd-105" role="tabpanel" aria-labelledby="upd-tab-105">
+                <div class="rel">
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--pink)">A new native viewport</h3>
+                        <ul>
+                            <li>The 3D View, the UV Editor and Bake are drawn by a new native viewport written in Rust: much heavier models stay smooth, and they open without a web page.</li>
+                            <li>DoLadu runs on Python 3.14.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
+                        <ul>
+                            <li>The UDIM tile grid follows the shells, Alt shows the shortest edge path on the model, and RAZOR has box select with its keys written beside the tools.</li>
+                            <li>Stitching thousands of edges takes a moment. Material sets come first and open.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--ok)">Bake</h3>
+                        <ul>
+                            <li>Click a mesh name in a CHECK report to select it, and switch single checks off in CHECK LIST.</li>
+                            <li>BAKE RESULT shows on the model which groups came out well, and the time passed sits beside the percent.</li>
+                            <li>A second bake asks whether to overwrite or keep both. AO has a FAST speed.</li>
+                        </ul>
+                    </div>
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--warn)">3D View &amp; errors</h3>
+                        <ul>
+                            <li>STARS 6+ stands beside NON-PLANAR, and the errors list has rows for n-gons and open edges.</li>
+                            <li>Set the pivot at the centre or at the bottom of the model, with an optional pivot fix beside FIX ALL VISIBLE.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--info)">Inspector &amp; projects</h3>
+                        <ul>
+                            <li>Choose the look of the Inspector's metrics in Settings: Basic, DoLadu, X-Blue, Y-Gold or Z-Pink.</li>
+                            <li>Open edges can be ignored in the Inspector's analysis, and WATERTIGHT no longer counts the non-manifold edges a second time.</li>
+                            <li>UV overlaps are looked at in the UV Editor; the separate card is gone, the UV padding checker stays.</li>
+                            <li>A duplicated mesh keeps its preview, and the Moodboard never opens past the window edge.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------- 1.0.4b ---------- -->
+            <div class="upd-panel" id="upd-104b" role="tabpanel" aria-labelledby="upd-tab-104b" hidden>
+                <div class="rel">
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--info)">Newer foundations</h3>
+                        <ul>
+                            <li>DoLadu moves to Python 3.14, Qt 6.12 and current libraries.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
+                        <ul>
+                            <li>On FBX, cut, pull, cut border / sharp and weld are saved into the file again.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--pink)">3D View</h3>
+                        <ul>
+                            <li>A model opens in its own material, and PBR maps come on with PBR MAP TEST.</li>
+                            <li>Smoother shading on long triangles and cut n-gons, and STARS 6+ in the errors list.</li>
+                        </ul>
+                    </div>
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--ok)">Textures &amp; assets</h3>
+                        <ul>
+                            <li>PBR maps are found anywhere in the project when they are named for the model.</li>
+                            <li>8K textures analyse much faster and in the background, so the window stays free.</li>
+                            <li>A mesh preview is a clean square picture of the 3D View (open a model once to renew it).</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--warn)">Retopo Cloth</h3>
+                        <ul>
+                            <li>U-shaped collars and plackets get straight quads, a placket stays open and a facing lies cleanly on its cloth.</li>
+                            <li>A key light in the preview that turns all the way round, with no blinking while you move a slider.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--dim)">Look and feel</h3>
+                        <ul>
+                            <li>Reports fade in as one, and Bake opens straight on the model it is set to.</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
 
             <!-- ---------- 1.0.4a ---------- -->
-            <div class="upd-panel" id="upd-104a" role="tabpanel" aria-labelledby="upd-tab-104a">
+            <div class="upd-panel" id="upd-104a" role="tabpanel" aria-labelledby="upd-tab-104a" hidden>
                 <div class="rel">
                     <div class="rel__col">
                         <h3 class="rel__h" style="--c:var(--pink)">Bake</h3>
@@ -1398,7 +1547,8 @@
                     <a class="btn btn--ghost btn--big" href="eula.html">Read the licence</a>
                     <p class="buy__note">
                         Questions before you buy —
-                        <a href="mailto:supportdoladu@gmail.com">supportdoladu@gmail.com</a>
+                        <a href="mailto:supportdoladu@gmail.com">supportdoladu@gmail.com</a><br>
+                        News and updates — <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer">@DoLaduSoftware on X</a>
                     </p>
                 </div>
             </div>
@@ -1417,6 +1567,7 @@
             <a href="legal.html">Legal</a>
             <a href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer">Buy</a>
             <a href="mailto:supportdoladu@gmail.com">Support</a>
+            <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer" aria-label="DoLadu on X">X</a>
         </span>
         <a class="foot__copy" href="https://dpysartsev.art/">© 2026 Dmytro Pysartsev — DoLadu</a>
     </div>
