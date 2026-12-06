@@ -1243,3 +1243,7 @@ body{ overflow-x:clip; }
 .totop:focus-visible{ outline:2px solid var(--pink); outline-offset:3px; }
 /* щоб кнопка не лягала на копірайт унизу */
 @media (max-width:900px){ footer{ padding-bottom:92px; } }
+
+/* ---------- Значок X (бере колір посилання) ---------- */
+.ico-x{ width:1.15em; height:1.15em; fill:currentColor; display:inline-block; vertical-align:-0.18em; }
+.topnav a .ico-x, .foot__links a .ico-x{ width:14px; height:14px; vertical-align:-3px; }
