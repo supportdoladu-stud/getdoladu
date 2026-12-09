@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and close holes (open edges) in a 3D mesh | DoLadu</title>
+<meta name="description" content="Light leaks, black bake spots or a “not watertight” warning? Find open edges in DoLadu, close only the holes you choose, or do it by hand in Blender.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://getdoladu.com/guides/open-edges.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getdoladu.com/guides/open-edges.html">
+<meta property="og:title" content="How to find and close holes (open edges) in a 3D mesh">
+<meta property="og:description" content="Light leaks, black bake spots or a “not watertight” warning? Find open edges in DoLadu, close only the holes you choose, or do it by hand in Blender.">
+<meta property="og:image" content="https://getdoladu.com/assets/og-doladu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DoLaduSoftware">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/doladu_256.png">
+<link rel="stylesheet" href="/css/portal.css?v=44">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to find and close holes (open edges) in a 3D mesh", "description": "Light leaks, black bake spots or a “not watertight” warning? Find open edges in DoLadu, close only the holes you choose, or do it by hand in Blender.", "url": "https://getdoladu.com/guides/open-edges.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Holes (open edges)", "item": "https://getdoladu.com/guides/open-edges.html"}]}</script>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+    <div class="scene__base"></div>
+    <div class="blob blob--purple"></div>
+    <div class="blob blob--cyan"></div>
+    <canvas id="neuralCanvas"></canvas>
+    <div class="scene__dim"></div>
+    <div class="scene__noise"></div>
+    <div class="scene__vig"></div>
+</div>
+<header class="topbar is-cta is-stuck" id="topbar">
+    <div class="container topbar__in">
+        <a class="brand" href="/" aria-label="DoLadu"><img src="/assets/doladu_lockup.svg" alt="DoLadu"></a>
+        <nav class="topnav" aria-label="Site"><a href="/">Home</a><a href="/guides/check-mesh-errors.html">Guides</a></nav>
+        <div class="topbar__right">
+            <a class="btn btn--primary" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer"><svg class="ico-tick" viewBox="2.95 13.38 94.1 94.1" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#f7d53e"/><stop offset="1" stop-color="#dcae1c"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e73a3"/><stop offset="1" stop-color="#7ba3d4"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33a68"/><stop offset="1" stop-color="#e0568a"/></linearGradient></defs><path d="M15.274 46.796L36.000 58.760L84.729 30.624L91.274 58.325L36.000 90.240L8.729 74.497Z" fill="#c33a68"/><path d="M88.572 46.885L36.000 77.240L36.000 90.240L91.274 58.325Z" fill="url(#p)"/><path d="M36.000 77.240L11.432 63.057L8.729 74.497L36.000 90.240Z" fill="url(#b)"/><path d="M15.274 46.796L36.000 58.760L84.729 30.624L88.572 46.885L36.000 77.240L11.432 63.057Z" fill="url(#g)"/></svg> Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</header>
+<div class="wrap">
+<main class="guide">
+    <div class="container">
+        <nav class="guide__crumb" aria-label="Breadcrumb"><a href="/">DoLadu</a> / <a href="/guides/check-mesh-errors.html">Guides</a> / <a href="/guides/check-mesh-errors.html">Check mesh errors</a> / <span>Holes (open edges)</span></nav>
+        <p class="kicker kicker--ok">Guide · Geometry</p>
+        <h1 class="guide__h1">How to find and close holes (open edges) in a 3D mesh</h1>
+        <p class="guide__lead">Light leaks through, a bake shows black spots, a printed or simulated model fails, or a checker says “not watertight”.</p>
+        <div class="guide__body">
+<h2>Where holes come from</h2>
+<p>A face was deleted or never made, vertices were not merged, or parts only touch visually. Note that some open edges are correct: planes, cloth, hair cards and foliage are open by design.</p>
+<p>Hard edges and UV seams also split vertices in the file, which some tools report as holes. DoLadu welds by position before judging, so a seam is not a hole.</p>
+<h2>How to find them in DoLadu</h2>
+<ol>
+<li>Open the mesh in <b>3D VIEW → Errors</b> and press <b>OPEN EDGES</b>.</li>
+<li>The Inspector's <b>WATERTIGHT</b> row gives the count without opening the 3D view.</li>
+</ol>
+<figure class="shot"><img src="/guides/img/inspector-file-state.jpg" srcset="/guides/img/inspector-file-state-1100.webp 1100w, /guides/img/inspector-file-state-1700.webp 1700w, /guides/img/inspector-file-state.jpg 3834w" sizes="(max-width: 900px) 94vw, 860px" width="3834" height="2077" loading="lazy" decoding="async" alt="DoLadu Inspector for a crown mesh: pivot, manifold and watertight rows, with 363 open edges, and a file state donut"><figcaption><b>Inspector</b>: the WATERTIGHT row counts open edges, the MANIFOLD row non-manifold ones, with a FILE STATE score beside them.</figcaption></figure>
+<h2>How to fix</h2>
+<div class="fixbox "><h3>In DoLadu</h3><p>Press <b>CHOOSE TO FIX</b>. The holes appear as green faces on the model. Click the ones you want closed and leave the ones you want open (a big opening may be intentional). The button turns into <b>FIX n</b> and closes the chosen holes; a flat four-edge hole is closed with one quad. No points are added or moved. Works on OBJ and binary FBX, on a copy or in place, with Undo.</p></div>
+<figure class="shot"><img src="/guides/img/open-edges-choose-to-fix.jpg" srcset="/guides/img/open-edges-choose-to-fix-1100.webp 1100w, /guides/img/open-edges-choose-to-fix-1700.webp 1700w, /guides/img/open-edges-choose-to-fix.jpg 3835w" sizes="(max-width: 900px) 94vw, 860px" width="3835" height="2079" loading="lazy" decoding="async" alt="DoLadu 3D View with OPEN EDGES in choose mode: a crown model with one hole selected in yellow and the button reading FIX 1"><figcaption><b>CHOOSE TO FIX</b>: the holes are marked, a click picks one, and the button reads FIX 1.</figcaption></figure>
+<div class="fixbox "><h3>By hand in Blender</h3><p><b>Select → Select All by Trait → Non Manifold</b> (with Boundaries) to find them, merge close vertices with <b>Mesh → Clean Up → Merge by Distance</b>, then fill the remaining holes.</p></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/non-manifold-edges.html"><b>Non-manifold edges</b><span>Non-manifold edges</span></a><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b><span>Check mesh errors</span></a></div>
+        </div>
+        <aside class="guide__cta">
+            <h2>Check your own model</h2>
+            <p>DoLadu runs offline on Windows. One pass over the project, a score out of 100, a fix where it can and the exact place to look where it can't.</p>
+            <a class="btn btn--primary btn--big" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer"><svg class="ico-tick" viewBox="2.95 13.38 94.1 94.1" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#f7d53e"/><stop offset="1" stop-color="#dcae1c"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e73a3"/><stop offset="1" stop-color="#7ba3d4"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33a68"/><stop offset="1" stop-color="#e0568a"/></linearGradient></defs><path d="M15.274 46.796L36.000 58.760L84.729 30.624L91.274 58.325L36.000 90.240L8.729 74.497Z" fill="#c33a68"/><path d="M88.572 46.885L36.000 77.240L36.000 90.240L91.274 58.325Z" fill="url(#p)"/><path d="M36.000 77.240L11.432 63.057L8.729 74.497L36.000 90.240Z" fill="url(#b)"/><path d="M15.274 46.796L36.000 58.760L84.729 30.624L88.572 46.885L36.000 77.240L11.432 63.057Z" fill="url(#g)"/></svg> Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </aside>
+        <h2>Sources</h2><ul class="guide__src"><li><a href="https://docs.blender.org/manual/en/latest/modeling/meshes/selecting/all_by_trait.html" target="_blank" rel="noopener noreferrer">Blender manual: Select All by Trait</a></li><li><a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/cleanup.html" target="_blank" rel="noopener noreferrer">Blender manual: Clean Up</a></li></ul>
+    </div>
+</main>
+</div>
+<footer>
+    <div class="foot">
+        <span class="foot__links">
+            <a href="/">Home</a>
+            <a href="/guides/check-mesh-errors.html">Guides</a>
+            <a href="/eula.html">Licence</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/refunds.html">Refunds</a>
+            <a href="/legal.html">Legal</a>
+            <a href="mailto:supportdoladu@gmail.com">Support</a>
+            <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer" aria-label="DoLadu on X"><svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </span>
+        <a class="foot__copy" href="https://dpysartsev.art/">© 2026 Dmytro Pysartsev — DoLadu</a>
+    </div>
+</footer>
+<button type="button" class="totop" id="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+<script src="/js/grid.js?v=3"></script>
+<script src="/js/portal.js?v=17"></script>
+</body>
+</html>
