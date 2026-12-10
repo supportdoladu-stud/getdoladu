@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What are non-manifold edges and how to find them | DoLadu</title>
-<meta name="description" content="Booleans, bevels or remeshing fail on a mesh? Find non-manifold edges and vertices in DoLadu, jump to Maya or Blender with the faces selected, and clean them up.">
+<title>How to find and fix non-manifold edges and vertices | DoLadu</title>
+<meta name="description" content="Booleans, bevels or remeshing fail on a mesh? Find non-manifold edges and vertices in DoLadu, split them with one FIX on OBJ and FBX, or clean them by hand in Maya or Blender.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://getdoladu.com/guides/non-manifold-edges.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://getdoladu.com/guides/non-manifold-edges.html">
-<meta property="og:title" content="What are non-manifold edges and how to find them">
-<meta property="og:description" content="Booleans, bevels or remeshing fail on a mesh? Find non-manifold edges and vertices in DoLadu, jump to Maya or Blender with the faces selected, and clean them up.">
+<meta property="og:title" content="How to find and fix non-manifold edges and vertices">
+<meta property="og:description" content="Booleans, bevels or remeshing fail on a mesh? Find non-manifold edges and vertices in DoLadu, split them with one FIX on OBJ and FBX, or clean them by hand in Maya or Blender.">
 <meta property="og:image" content="https://getdoladu.com/assets/og-doladu.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DoLaduSoftware">
@@ -18,7 +18,7 @@
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
 <link rel="stylesheet" href="/css/portal.css?v=46">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What are non-manifold edges and how to find them", "description": "Booleans, bevels or remeshing fail on a mesh? Find non-manifold edges and vertices in DoLadu, jump to Maya or Blender with the faces selected, and clean them up.", "url": "https://getdoladu.com/guides/non-manifold-edges.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to find and fix non-manifold edges and vertices", "description": "Booleans, bevels or remeshing fail on a mesh? Find non-manifold edges and vertices in DoLadu, split them with one FIX on OBJ and FBX, or clean them by hand in Maya or Blender.", "url": "https://getdoladu.com/guides/non-manifold-edges.html", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Non-manifold edges", "item": "https://getdoladu.com/guides/non-manifold-edges.html"}]}</script>
 </head>
 <body>
@@ -45,23 +45,25 @@
     <div class="container">
         <nav class="guide__crumb" aria-label="Breadcrumb"><a href="/">DoLadu</a> / <a href="/guides/check-mesh-errors.html">Guides</a> / <a href="/guides/check-mesh-errors.html">Check mesh errors</a> / <span>Non-manifold edges</span></nav>
         <p class="kicker kicker--ok">Guide · Geometry</p>
-        <h1 class="guide__h1">What are non-manifold edges and how to find them</h1>
+        <h1 class="guide__h1">How to find and fix non-manifold edges and vertices</h1>
         <p class="guide__lead">Booleans, bevels, subdivision, remeshing or printing fail or give strange results, or a checker says the mesh is not manifold.</p>
         <div class="guide__body">
 <h2>What makes an edge non-manifold</h2>
-<p>A manifold edge belongs to one or two faces. It breaks when three or more faces share one edge (an inner wall, a leftover face), or when two separate shells touch at a single vertex.</p>
+<p>A manifold edge belongs to one or two faces. It breaks when three or more faces share one edge (an inner wall, a fin standing on a surface), or when two parts touch at a single point (two cubes meeting at a corner).</p>
 <h2>How to find them in DoLadu</h2>
 <ol>
 <li>Open the mesh in <b>3D VIEW → Errors</b> and press <b>NON-MANIFOLD</b>: edges on three or more faces, and vertices where separate shells meet, are shown on the model.</li>
 <li>The Inspector's <b>MANIFOLD</b> row counts edges and vertices separately.</li>
 <li>A shell lying exactly on top of another (a suit on a body) is not counted as non-manifold in OBJ files, matching Maya's Cleanup.</li>
 </ol>
+<figure class="shot"><img src="/guides/img/non-manifold-closeup.jpg" srcset="/guides/img/non-manifold-closeup-1100.webp 1100w, /guides/img/non-manifold-closeup-1700.webp 1700w, /guides/img/non-manifold-closeup.jpg 3831w" sizes="(max-width: 900px) 94vw, 860px" width="3831" height="2080" loading="lazy" decoding="async" alt="Close-up in DoLadu 3D View of a non-manifold edge shared by four faces highlighted in orange"><figcaption><b>NON-MANIFOLD</b> up close: one edge shared by four faces, in orange, seen through the X-ray view.</figcaption></figure>
 <figure class="shot"><img src="/guides/img/non-manifold-layer.jpg" srcset="/guides/img/non-manifold-layer-1100.webp 1100w, /guides/img/non-manifold-layer-1700.webp 1700w, /guides/img/non-manifold-layer.jpg 3835w" sizes="(max-width: 900px) 94vw, 860px" width="3835" height="2080" loading="lazy" decoding="async" alt="DoLadu 3D View in x-ray wireframe with the NON-MANIFOLD layer on: one orange edge on a crown model"><figcaption><b>NON-MANIFOLD</b> layer: the offending edge is drawn in orange over the wireframe.</figcaption></figure>
 <h2>How to fix</h2>
-<div class="fixbox fixbox--blue"><h3>DoLadu finds it, it does not repair it</h3><p>Right-click <b>NON-MANIFOLD</b> to open the file in Maya or Blender with those faces selected, or copy the script for a program that is already open.</p></div>
-<div class="fixbox fixbox--gold"><h3>Blender</h3><p><b>Select → Select All by Trait → Non Manifold</b>. Remove extra inner faces and merge duplicate vertices with <b>Mesh → Clean Up → Merge by Distance</b>.</p></div>
-<div class="fixbox fixbox--gold"><h3>Maya</h3><p><b>Mesh → Cleanup</b> with Nonmanifold geometry. Cleanup can itself create new problems, so run it more than once and check again.</p></div>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/open-edges.html"><b>Holes (open edges)</b><span>Holes (open edges)</span></a><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b><span>Check mesh errors</span></a></div>
+<div class="fixbox"><h3>In DoLadu (OBJ and FBX)</h3><p>Press <b>FIX</b> next to NON-MANIFOLD, or use <b>FIX ALL VISIBLE</b>. It <b>splits</b> instead of deleting: where parts touch at one point, or three or more faces share an edge, each part gets its own copy of that point. No face is removed and no point moves; UVs and normals stay on their corners.</p><p>The vertex count goes up, and an <b>open edge</b> can appear where the parts touched, so check OPEN EDGES afterwards. With <b>ON A COPY</b> on, the original stays untouched, and every fix can be undone in <b>CHANGELOG | QA → FILE OPERATIONS</b>.</p><p>A file DoLadu cannot split safely is left unchanged and the message says why (some skinned or morph-target FBX files). glTF, STL and PLY are not repaired this way.</p></div>
+<p>Splitting is not always what you want. An inner wall or a leftover face is better deleted by hand: right-click <b>NON-MANIFOLD</b> to open the file in Maya or Blender with those faces selected, or copy the script for a program that is already open.</p>
+<div class="fixbox fixbox--gold"><h3>By hand in Blender</h3><p><b>Select → Select All by Trait → Non Manifold</b>. Remove extra inner faces and merge duplicate vertices with <b>Mesh → Clean Up → Merge by Distance</b>.</p></div>
+<div class="fixbox fixbox--gold"><h3>By hand in Maya</h3><p><b>Mesh → Cleanup</b> with Nonmanifold geometry. Cleanup can itself create new problems, so run it again and re-check.</p></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/open-edges.html"><b>Holes (open edges)</b></a><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>

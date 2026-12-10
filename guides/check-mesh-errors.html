@@ -63,7 +63,7 @@
 <p>Right-click N-GONS, NON-MANIFOLD, INVERTED or DEGENERATE to open the file in Maya or Blender with those faces selected, or to copy a script for a program that is already open.</p>
 <h2>What DoLadu fixes, and what you do by hand</h2>
 <div class="fixbox"><h3>DoLadu can fix (OBJ), from the same panel</h3><p><b>FIX</b> next to N-GONS, INVERTED NORMALS and NORMALS. With <b>ON A COPY</b> on, the original is untouched. Open edges can be closed with <b>CHOOSE TO FIX</b>. <b>FIX ALL VISIBLE</b> runs every available fix at once, with one Undo.</p></div>
-<div class="fixbox fixbox--blue"><h3>DoLadu only finds</h3><p>Non-manifold geometry. Fix it in Maya or Blender.</p></div>
+<div class="fixbox"><h3>DoLadu can fix (OBJ and FBX)</h3><p>Non-manifold geometry: <b>FIX</b> splits the points where parts touch, without removing faces. An inner wall is still better deleted by hand.</p></div>
 <p>Every fix is journaled: <b>CHANGELOG | QA → FILE OPERATIONS</b>, and <b>UNDO</b> brings the file back.</p>
 <h2>Guides for each error</h2>
 <div class="guide__cards">

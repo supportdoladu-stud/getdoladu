@@ -55,6 +55,7 @@
 <li>Open the mesh in <b>3D VIEW → Errors</b> and press <b>N-GONS</b>.</li>
 <li>N-gons turn yellow, their extra vertices show as dots, and the count is on the row. FBX files are counted and painted by polygon too.</li>
 </ol>
+<figure class="shot"><img src="/guides/img/ngons-closeup.jpg" srcset="/guides/img/ngons-closeup-1100.webp 1100w, /guides/img/ngons-closeup-1700.webp 1700w, /guides/img/ngons-closeup.jpg 3837w" sizes="(max-width: 900px) 94vw, 860px" width="3837" height="2077" loading="lazy" decoding="async" alt="Close-up in DoLadu 3D View of a belt model with n-gon faces painted yellow"><figcaption><b>N-GONS</b> up close: the faces with more than four corners are painted yellow on the model.</figcaption></figure>
 <figure class="shot"><img src="/guides/img/mesh-errors-show-all.jpg" srcset="/guides/img/mesh-errors-show-all-1100.webp 1100w, /guides/img/mesh-errors-show-all-1700.webp 1700w, /guides/img/mesh-errors-show-all.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2079" loading="lazy" decoding="async" alt="DoLadu 3D View with the Errors panel open, the N-GONS row counting one n-gon with one extra vertex dotted"><figcaption><b>3D View → Errors</b>: the <b>N-GONS</b> row on top shows the count, beside the other kinds of error.</figcaption></figure>
 <h2>How to fix</h2>
 <div class="fixbox"><h3>In DoLadu (OBJ)</h3><p>Press <b>FIX</b> next to N-GONS. Vertices left on a straight line are removed, then each n-gon is cut into quads plus a triangle along its own corners. No point moves. Keep <b>ON A COPY</b> on to leave the original alone. One Undo in <b>CHANGELOG | QA → FILE OPERATIONS</b>.</p></div>
@@ -62,7 +63,7 @@
 <div class="fixbox fixbox--gold"><h3>By hand in Blender</h3><p><b>Select → Select All by Trait → Faces by Sides</b>, set the number to 4 with “greater than”, then rebuild those faces as quads.</p></div>
 <div class="fixbox fixbox--gold"><h3>By hand in Maya</h3><p><b>Mesh → Cleanup</b>, with the option for faces with more than four sides.</p></div>
 <p>Whether n-gons matter depends on the asset: flat, planar n-gons on a hard-surface prop are often harmless; on a deforming character they are not.</p>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b><span>Check mesh errors</span></a><a href="/guides/non-manifold-edges.html"><b>Non-manifold edges</b><span>Non-manifold edges</span></a></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b></a><a href="/guides/non-manifold-edges.html"><b>Non-manifold edges</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>
