@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=44">
+<link rel="stylesheet" href="/css/portal.css?v=45">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to find and fix flipped normals (inverted faces) before Unreal", "description": "Parts of a model look dark, see-through or inside out. How to find inverted faces with DoLadu, reverse them on OBJ, and fix them by hand in Blender or Maya.", "url": "https://getdoladu.com/guides/flipped-normals.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Flipped normals", "item": "https://getdoladu.com/guides/flipped-normals.html"}]}</script>
 </head>
@@ -59,9 +59,9 @@
 </ol>
 <figure class="shot"><img src="/guides/img/flipped-normals-inverted.jpg" srcset="/guides/img/flipped-normals-inverted-1100.webp 1100w, /guides/img/flipped-normals-inverted-1700.webp 1700w, /guides/img/flipped-normals-inverted.jpg 3835w" sizes="(max-width: 900px) 94vw, 860px" width="3835" height="2083" loading="lazy" decoding="async" alt="DoLadu 3D View with the INVERTED NORMALS layer on: five inverted faces of a crown model shown in red"><figcaption><b>INVERTED NORMALS</b> layer: the five flipped faces are red, with the count in the panel.</figcaption></figure>
 <h2>How to fix</h2>
-<div class="fixbox "><h3>In DoLadu (OBJ)</h3><p>Press <b>FIX</b> next to INVERTED NORMALS. It reverses those faces, like Maya's Reverse. Keep <b>ON A COPY</b> on to write a new file. For NORMALS, FIX sets the normals back to the face, like Set to Face.</p></div>
-<div class="fixbox "><h3>By hand in Blender</h3><p>Edit Mode, select all, <b>Mesh → Normals → Recalculate Outside</b>. Turn on the <b>Face Orientation</b> overlay: red faces face the wrong way. Apply scale and rotation if parts were mirrored.</p></div>
-<div class="fixbox "><h3>By hand in Maya</h3><p><b>Mesh Display → Conform</b> makes the faces follow the majority direction. Reversing only some faces can create non-manifold geometry, so check again after.</p></div>
+<div class="fixbox"><h3>In DoLadu (OBJ)</h3><p>Press <b>FIX</b> next to INVERTED NORMALS. It reverses those faces, like Maya's Reverse. Keep <b>ON A COPY</b> on to write a new file. For NORMALS, FIX sets the normals back to the face, like Set to Face.</p></div>
+<div class="fixbox fixbox--gold"><h3>By hand in Blender</h3><p>Edit Mode, select all, <b>Mesh → Normals → Recalculate Outside</b>. Turn on the <b>Face Orientation</b> overlay: red faces face the wrong way. Apply scale and rotation if parts were mirrored.</p></div>
+<div class="fixbox fixbox--gold"><h3>By hand in Maya</h3><p><b>Mesh Display → Conform</b> makes the faces follow the majority direction. Reversing only some faces can create non-manifold geometry, so check again after.</p></div>
 <p>After the fix, run the check again.</p>
         <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b><span>Check mesh errors (all of them at once)</span></a><a href="/guides/directx-vs-opengl-normal-map.html"><b>DirectX or OpenGL normal map</b><span>DirectX or OpenGL normal map (the shading of the map looks wrong, not the geometry)</span></a></div>
         </div>

@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=44">
+<link rel="stylesheet" href="/css/portal.css?v=45">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to check a 3D model for mesh errors before export", "description": "Find flipped normals, n-gons, open edges and non-manifold geometry in one pass with DoLadu's 3D View ERRORS panel, and see which ones it can fix.", "url": "https://getdoladu.com/guides/check-mesh-errors.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Check mesh errors", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}]}</script>
 </head>
@@ -56,13 +56,14 @@
 <li>Press <b>Errors</b> on the left rail.</li>
 <li>Press <b>SHOW ALL ERRORS</b>. Each kind gets its own colour on the model and a count: <b>N-GONS</b> (yellow), <b>NON-MANIFOLD</b> (orange), <b>INVERTED NORMALS</b> (red), <b>DEGENERATE</b>, <b>OPEN EDGES</b>, <b>OVERLAPPING</b> (two faces on the same corners) and <b>NORMALS</b> (blue: a normal turned away from its face). <b>NON-PLANAR</b> is a separate layer, because bent faces are often fine on a game mesh.</li>
 <li>Click a row to show or hide just that layer.</li>
+<li>A <b>PIVOT</b> row has its own FIX check box, off by default, above <b>FIX ALL VISIBLE</b>.</li>
 <li>A check that could not run says <b>NOT CHECKED</b>, never 0.</li>
 </ol>
 <figure class="shot"><img src="/guides/img/mesh-errors-show-all.jpg" srcset="/guides/img/mesh-errors-show-all-1100.webp 1100w, /guides/img/mesh-errors-show-all-1700.webp 1700w, /guides/img/mesh-errors-show-all.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2079" loading="lazy" decoding="async" alt="DoLadu 3D View with the Errors panel open: n-gons, non-manifold, inverted normals, open edges, overlapping faces and normals each listed with a count and shown on a crown model"><figcaption><b>3D View → Errors → SHOW ALL ERRORS</b> on a model broken on purpose: every kind of error in its own colour, with a count.</figcaption></figure>
 <p>Right-click N-GONS, NON-MANIFOLD, INVERTED or DEGENERATE to open the file in Maya or Blender with those faces selected, or to copy a script for a program that is already open.</p>
 <h2>What DoLadu fixes, and what you do by hand</h2>
-<div class="fixbox "><h3>DoLadu can fix (OBJ), from the same panel</h3><p><b>FIX</b> next to N-GONS, INVERTED NORMALS and NORMALS. With <b>ON A COPY</b> on, the original is untouched. Open edges can be closed with <b>CHOOSE TO FIX</b>. <b>FIX ALL VISIBLE</b> runs every available fix at once, with one Undo.</p></div>
-<div class="fixbox "><h3>DoLadu only finds</h3><p>Non-manifold geometry. Fix it in Maya or Blender.</p></div>
+<div class="fixbox"><h3>DoLadu can fix (OBJ), from the same panel</h3><p><b>FIX</b> next to N-GONS, INVERTED NORMALS and NORMALS. With <b>ON A COPY</b> on, the original is untouched. Open edges can be closed with <b>CHOOSE TO FIX</b>. <b>FIX ALL VISIBLE</b> runs every available fix at once, with one Undo.</p></div>
+<div class="fixbox fixbox--blue"><h3>DoLadu only finds</h3><p>Non-manifold geometry. Fix it in Maya or Blender.</p></div>
 <p>Every fix is journaled: <b>CHANGELOG | QA → FILE OPERATIONS</b>, and <b>UNDO</b> brings the file back.</p>
 <h2>Guides for each error</h2>
 <div class="guide__cards">

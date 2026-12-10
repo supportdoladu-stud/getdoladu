@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=44">
+<link rel="stylesheet" href="/css/portal.css?v=45">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Model imports 100x too big or too small into Unreal: how to check", "description": "An FBX arrives huge, tiny or lying on its side in Unreal? Check units and up axis in DoLadu, then fix the scale on import or at the source.", "url": "https://getdoladu.com/guides/wrong-scale-after-import.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Wrong scale after import", "item": "https://getdoladu.com/guides/wrong-scale-after-import.html"}]}</script>
 </head>
@@ -58,9 +58,9 @@
 </ol>
 <figure class="shot"><img src="/guides/img/ruler-wrong-scale.jpg" srcset="/guides/img/ruler-wrong-scale-1100.webp 1100w, /guides/img/ruler-wrong-scale-1700.webp 1700w, /guides/img/ruler-wrong-scale.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2074" loading="lazy" decoding="async" alt="DoLadu 3D View with the Transform panel open and a ruler line across a belt model reading 3.503 m, 350.289 cm"><figcaption><b>RULER</b> on a model that is 3.5 m wide where it should be a belt: the number tells you the scale is wrong before Unreal does.</figcaption></figure>
 <h2>How to fix</h2>
-<div class="fixbox "><h3>Unreal side</h3><p>On FBX import, keep <b>Convert Scene Unit</b> on so the file's units become centimetres. A uniform import scale (named “Offset Uniform Scale” in newer Interchange) is the other option.</p></div>
-<div class="fixbox "><h3>Source side</h3><p>Apply scale and rotation in your modelling app and check the exporter's unit settings. Skeletal meshes are the common trap: check the skeleton and mesh separately.</p></div>
-<div class="fixbox "><h3>In DoLadu</h3><p>For OBJ, GLB / glTF, STL and PLY you can rotate or scale in the 3D View (<b>Transform</b>) and press <b>APPLY TO FILE</b>, or use <b>FIX AXIS</b> in FILE ACTIONS to turn Y-up into Z-up. FBX files are read but not rewritten by these transform tools, so fix FBX scale in your modelling app.</p></div>
+<div class="fixbox fixbox--teal"><h3>Unreal side</h3><p>On FBX import, keep <b>Convert Scene Unit</b> on so the file's units become centimetres. A uniform import scale (named “Offset Uniform Scale” in newer Interchange) is the other option.</p></div>
+<div class="fixbox fixbox--gold"><h3>Source side</h3><p>Apply scale and rotation in your modelling app and check the exporter's unit settings. Skeletal meshes are the common trap: check the skeleton and mesh separately.</p></div>
+<div class="fixbox"><h3>In DoLadu</h3><p>For OBJ, GLB / glTF, STL and PLY you can rotate or scale in the 3D View (<b>Transform</b>) and press <b>APPLY TO FILE</b>, or use <b>FIX AXIS</b> in FILE ACTIONS to turn Y-up into Z-up. FBX files are read but not rewritten by these transform tools, so fix FBX scale in your modelling app.</p></div>
         <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b><span>Check mesh errors</span></a><a href="/guides/lightmap-uv-overlap-unreal.html"><b>Lightmap UVs overlapping</b><span>Lightmap UVs overlapping in Unreal</span></a></div>
         </div>
         <aside class="guide__cta">
