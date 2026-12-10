@@ -1334,3 +1334,15 @@ body{ overflow-x:clip; }
 .sec .row .v{ white-space:normal; text-align:right; }
 .sec .sep{ margin:0; }
 @media (prefers-reduced-motion:reduce){ .fixbox, .note{ transition:none; } }
+
+/* градієнт малюємо і під рамкою: інакше він повторюється й дає смугу на правому краї */
+.fixbox, .note, .sec, .sec-title{ background-origin:border-box; }
+
+/* ---------- G2: безперервна кривина на картках і вікнах ----------
+   corner-shape знають поки Chromium-браузери; інші лишають звичайне заокруглення.
+   Для squircle радіус більший, бо кут виглядає тугіше. */
+@supports (corner-shape: squircle){
+    .card, .sec, .fixbox, .note, .shot, .beat, .guide__cards a, .guide__cta, .upd-tabs, .ws-tabs, .gallery__view{ corner-shape:squircle; border-radius:28px; }
+    .upd-tab{ corner-shape:squircle; border-radius:18px; }
+    .note{ border-radius:24px; }
+}
