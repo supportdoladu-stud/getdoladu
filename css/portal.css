@@ -1346,3 +1346,5 @@ body{ overflow-x:clip; }
     .upd-tab{ corner-shape:squircle; border-radius:18px; }
     .note{ border-radius:24px; }
 }
+
+.plans__foot a, .plan-list a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

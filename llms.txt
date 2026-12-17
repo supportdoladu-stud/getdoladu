@@ -1,0 +1,43 @@
+# DoLadu
+
+> DoLadu is offline quality-assurance software for 3D assets on Windows. It checks a project folder for problems such as flipped normals, UV overlaps, texel density and texture size issues and Unreal Engine readiness, fixes what it can and shows where the rest is. Your projects stay on your machine.
+
+- Developer: Dmytro Pysartsev (micro-entrepreneur, France)
+- Platform: Windows 10 64-bit (1809 or newer). No Mac or Linux version.
+- It reads files, so it works with output from Blender, Maya, 3ds Max, Marvelous Designer or Substance.
+- Internet: needed to activate the licence, check it from time to time and look for updates. It keeps working for seven days without a connection.
+- Price: EUR 29.99 per month, EUR 179.99 per year, or EUR 599.99 per year for 5 seats. Sold through Polar.
+- Refunds: full refund within 14 days of the first payment.
+- When a subscription ends, DoLadu stops running. Your files stay in their normal formats.
+- If development and support ever end, a last version that needs no subscription will be released. Active subscribers get it; after that it is a one-time purchase.
+
+## Fixed with a button
+Names and texture suffixes; textures that are not power-of-two; pivots off the origin and wrong up axis (OBJ, GLB/glTF, STL, PLY); missing required folders; open edges and overlapping faces; degenerate faces; inverted normals on OBJ and binary FBX; n-gons on OBJ; a normal map's green channel (DirectX and OpenGL).
+
+## Found and shown, you fix it
+Polycount over budget; non-planar faces inside an FBX; missing frames in a sequence; n-gons inside an FBX.
+
+## Pages
+- [Product page](https://getdoladu.com/)
+- [Refund policy](https://getdoladu.com/refunds.html)
+- [Licence](https://getdoladu.com/eula.html)
+- [Privacy](https://getdoladu.com/privacy.html)
+
+## Guides
+- [Why a bake comes out wrong, and how to check before you bake](https://getdoladu.com/guides/bake-looks-wrong.html)
+- [How to check a 3D model for mesh errors before export](https://getdoladu.com/guides/check-mesh-errors.html)
+- [DirectX or OpenGL normal map? How to tell and how to convert](https://getdoladu.com/guides/directx-vs-opengl-normal-map.html)
+- [How to find and fix flipped normals (inverted faces) before Unreal](https://getdoladu.com/guides/flipped-normals.html)
+- [“Lightmap UVs are overlapping” in Unreal: how to find and fix it](https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html)
+- [What are n-gons and why they break shading, bakes and exports](https://getdoladu.com/guides/ngons.html)
+- [How to find and fix non-manifold edges and vertices](https://getdoladu.com/guides/non-manifold-edges.html)
+- [How to find and close holes (open edges) in a 3D mesh](https://getdoladu.com/guides/open-edges.html)
+- [Pivot not at the origin: how to check and fix it before export](https://getdoladu.com/guides/pivot-not-at-origin.html)
+- [Texel density: how to check it and keep it even](https://getdoladu.com/guides/texel-density.html)
+- [Texture sizes in Unreal: power of two, and how to fix a whole folder](https://getdoladu.com/guides/texture-power-of-two.html)
+- [UV overlaps, stretching and padding: how to find and fix them](https://getdoladu.com/guides/uv-overlaps-and-padding.html)
+- [Model imports 100x too big or too small into Unreal: how to check](https://getdoladu.com/guides/wrong-scale-after-import.html)
+
+## Contact
+- support@getdoladu.com
+- https://x.com/DoLaduSoftware

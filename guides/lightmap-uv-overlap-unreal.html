@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>“Lightmap UVs are overlapping” in Unreal: how to find and fix it | DoLadu</title>
-<meta name="description" content="Unreal warns about overlapping lightmap UVs or the lighting build is blotchy. How to audit the second UV set in DoLadu, generate a new one, and fix it in Unreal.">
+<title>Unreal lightmap UVs overlapping: how to find and fix | DoLadu</title>
+<meta name="description" content="Unreal warns about overlapping lightmap UVs or lighting bakes blotchy? Audit the second UV set in DoLadu, generate a new one, or fix it in Unreal.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html">
-<meta property="og:title" content="“Lightmap UVs are overlapping” in Unreal: how to find and fix it">
-<meta property="og:description" content="Unreal warns about overlapping lightmap UVs or the lighting build is blotchy. How to audit the second UV set in DoLadu, generate a new one, and fix it in Unreal.">
+<meta property="og:title" content="Unreal lightmap UVs overlapping: how to find and fix">
+<meta property="og:description" content="Unreal warns about overlapping lightmap UVs or lighting bakes blotchy? Audit the second UV set in DoLadu, generate a new one, or fix it in Unreal.">
 <meta property="og:image" content="https://getdoladu.com/assets/og-doladu-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DoLaduSoftware">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=46">
+<link rel="stylesheet" href="/css/portal.css?v=47">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "“Lightmap UVs are overlapping” in Unreal: how to find and fix it", "description": "Unreal warns about overlapping lightmap UVs or the lighting build is blotchy. How to audit the second UV set in DoLadu, generate a new one, and fix it in Unreal.", "url": "https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Lightmap UVs overlapping", "item": "https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html"}]}</script>
 </head>
@@ -83,7 +83,7 @@
             <a href="/privacy.html">Privacy</a>
             <a href="/refunds.html">Refunds</a>
             <a href="/legal.html">Legal</a>
-            <a href="mailto:supportdoladu@gmail.com">Support</a>
+            <a href="mailto:support@getdoladu.com">Support</a>
             <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer" aria-label="DoLadu on X"><svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         </span>
         <a class="foot__copy" href="https://dpysartsev.art/">© 2026 Dmytro Pysartsev — DoLadu</a>
