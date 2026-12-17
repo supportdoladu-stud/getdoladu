@@ -290,7 +290,7 @@
             </p>
             <div class="fmt fmt--wide reveal" data-delay="2" style="margin-top:30px">
                 <div class="fmt__row"><span class="fmt__k">Fixed with a button</span><span class="fmt__v">Names and texture suffixes against your profile or the UE one · textures that are not power-of-two · pivots off the origin and the wrong up axis · missing required folders · open edges and overlapping faces, hole by hole · degenerate faces · inverted normals and normals pointing away from their face on OBJ and binary FBX · n-gons on OBJ. FIX ALL VISIBLE runs every fix the errors panel shows in one go · a normal map's green channel, DirectX to OpenGL and back.</span></div>
-                <div class="fmt__row"><span class="fmt__k">Shown, you fix it</span><span class="fmt__v">Polycount over budget · non-planar faces · missing frames in a sequence · n-gons inside an FBX. The 3D View lights each one on the model in its own colour, and the audit names the file.</span></div>
+                <div class="fmt__row"><span class="fmt__k">Shown, you fix it</span><span class="fmt__v">Polycount over budget · non-planar faces inside an FBX · missing frames in a sequence · n-gons inside an FBX. The 3D View lights each one on the model in its own colour, and the audit names the file.</span></div>
                 <div class="fmt__row"><span class="fmt__k">Always safe</span><span class="fmt__v">Safe mode writes a copy and leaves your original alone. Anything changed in place is journaled, and Undo puts it back — the last twelve batches, including renames. A read-only file is refused, not overwritten.</span></div>
             </div>
             <p class="body-txt reveal" data-delay="3" style="margin-top:26px">
@@ -971,45 +971,80 @@
             <div class="upd-panel" id="upd-105" role="tabpanel" aria-labelledby="upd-tab-105">
                 <div class="rel">
                     <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--ok)">Find it, fix it</h3>
+                        <ul>
+                            <li>Mesh Diagnostics has a FIX button on every error DoLadu can repair, and FIX ALL for the mesh with one Undo.</li>
+                            <li>Project Audit fixes non-manifold and degenerate faces too, and Preview changes shows what Fix All would do before anything is written.</li>
+                            <li>Non-planar faces can be fixed on OBJ, and Fix all detected issues works in Safe mode too.</li>
+                            <li>Readiness is one card with profiles for Unreal, Unity, Bake, LookDev and Delivery, and one triangle budget for the project. Failing rules have a FIX button.</li>
+                            <li>Textures are scanned once for sizes, normal-map convention, names and sets, with a FIX on each finding and one Apply All.</li>
+                        </ul>
                         <h3 class="rel__h" style="--c:var(--pink)">A new native viewport</h3>
                         <ul>
                             <li>The 3D View, the UV Editor and Bake are drawn by a new native viewport written in Rust: much heavier models stay smooth, and they open without a web page.</li>
                             <li>DoLadu runs on Python 3.14.</li>
                         </ul>
-                        <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
-                        <ul>
-                            <li>The UDIM tile grid follows the shells, Alt shows the shortest edge path on the model, and RAZOR has box select with its keys written beside the tools.</li>
-                            <li>Stitching thousands of edges takes a moment. Material sets come first and open.</li>
-                            <li>RECTIFY straightens an island by four corner points, or by itself, to its own size or to the whole tile.</li>
-                            <li>LIVE AUDIT is faster and marks only islands that overlap; with UDIM tiles, islands on a tile are no longer reported as outside 0-1.</li>
-                        </ul>
-                        <h3 class="rel__h" style="--c:var(--ok)">Bake</h3>
-                        <ul>
-                            <li>Click a mesh name in a CHECK report to select it, and switch single checks off in CHECK LIST.</li>
-                            <li>BAKE RESULT shows on the model which groups came out well, and the time passed sits beside the percent.</li>
-                            <li>A second bake asks whether to overwrite or keep both. AO has a FAST speed.</li>
-                        </ul>
                     </div>
                     <div class="rel__col">
-                        <h3 class="rel__h" style="--c:var(--warn)">3D View &amp; errors</h3>
+                        <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
                         <ul>
-                            <li>STARS 6+ stands beside NON-PLANAR, and the errors list has rows for n-gons and open edges.</li>
-                            <li>Set the pivot at the centre or at the bottom of the model, with an optional pivot fix beside FIX ALL VISIBLE.</li>
-                            <li>Transform has ROTATE sliders beside OFFSET, and the model turns in place.</li>
-                            <li>The 2D and 3D View open and close the same way, at your screen's own refresh rate and with no dark flash.</li>
+                            <li>Rectify shape: pick six, eight or more corners and the island is laid out as a T, an L or any right-angled outline.</li>
+                            <li>Symmetrize mirrors one side onto the other, and a symmetric model with symmetric cuts unwraps symmetrically.</li>
+                            <li>A Textures drawer: your baked maps appear by themselves, you can import a picture or make one from the UV layout.</li>
+                            <li>Make your own materials and assign them to shells or tiles.</li>
                         </ul>
-                        <h3 class="rel__h" style="--c:var(--info)">Inspector &amp; projects</h3>
+                        <h3 class="rel__h" style="--c:var(--warn)">Bake &amp; 3D View</h3>
                         <ul>
-                            <li>Choose the look of the Inspector's metrics in Settings: Basic, DoLadu, X-Blue, Y-Gold or Z-Pink.</li>
-                            <li>Open edges can be ignored in the Inspector's analysis, and WATERTIGHT no longer counts the non-manifold edges a second time.</li>
-                            <li>UV overlaps are looked at in the UV Editor; the separate card is gone, the UV padding checker stays.</li>
-                            <li>A duplicated mesh keeps its preview, and the Moodboard never opens past the window edge.</li>
-                            <li>Dashboard: + NOTIFICATION in the MONTH card — pick the day, say what it is and when to be reminded.</li>
-                            <li>Mesh previews are framed around the model, without bands above and below.</li>
-                            <li>Moodboard board buttons look like UV tiles, and zooming with many large pictures is smoother.</li>
+                            <li>Click a mesh name in a CHECK report to select it, switch single checks off, and see on the model which groups came out well.</li>
+                            <li>Compare Files puts two files side by side and draws the changes on the model.</li>
+                            <li>New bake maps show in the 3D View at once, and soft normals no longer make dark patches.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--info)">Moodboard</h3>
+                        <ul>
+                            <li>One ring menu on right click; align, distribute and lay out in a grid; a tag or note can become a task.</li>
+                            <li>Link pictures to an asset and see them with its file, and build a palette from the board.</li>
                         </ul>
                     </div>
                 </div>
+                <details class="rel__more">
+                    <summary><span>Show more of 1.0.5</span><i aria-hidden="true"></i></summary>
+                    <div class="rel rel--plain">
+                        <div class="rel__col">
+                            <h3 class="rel__h" style="--c:var(--a-ue5)">UV Editor</h3>
+                            <ul>
+                                <li>UDIM tile grid that follows the shells, Alt shows the shortest edge path, RAZOR has box select, and thousands of edges stitch in a moment.</li>
+                                <li>Unwrap keeps every island where it is; packing is its own step. Rectify straightens by four corners or by itself.</li>
+                                <li>Double-click the next vertex of a border to select the whole border; X-RAY shows the hidden side.</li>
+                                <li>Live audit is faster and marks only islands that overlap. UV overlaps are looked at here now; the UV padding checker stays in Project Tools.</li>
+                            </ul>
+                            <h3 class="rel__h" style="--c:var(--pink)">Bake</h3>
+                            <ul>
+                                <li>A second bake asks: overwrite or keep both. The time passed shows beside the percent, and AO has a FAST speed.</li>
+                            </ul>
+                        </div>
+                        <div class="rel__col">
+                            <h3 class="rel__h" style="--c:var(--warn)">3D View &amp; Inspector</h3>
+                            <ul>
+                                <li>Errors have rows for n-gons and open edges, STARS 6+, and an optional pivot fix. The pivot can stand at the centre or the bottom.</li>
+                                <li>Transform has ROTATE sliders; after SCALE the view stays on the model.</li>
+                                <li>PBR Test keeps utility maps and SSS in one drawer.</li>
+                                <li>Choose how Inspector metrics look, and ignore open edges in its analysis.</li>
+                                <li>The 3D View no longer stays on LOADING now and then.</li>
+                            </ul>
+                        </div>
+                        <div class="rel__col">
+                            <h3 class="rel__h" style="--c:var(--dim)">Projects &amp; look</h3>
+                            <ul>
+                                <li>VFX checks run again read only the files that changed.</li>
+                                <li>Calculators, LOD, colour-space and sequence tools are grouped into folding cards.</li>
+                                <li>Pick the theme from a menu list; Keyboard Shortcuts cards list the keys.</li>
+                                <li>+ NOTIFICATION on the Dashboard month card.</li>
+                                <li>Identical copies of a picture are listed, and low-poly files with no high-poly are named.</li>
+                                <li>Moodboard keeps its pictures on boards with brush strokes; asset previews are framed around the model.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
             </div>
 
             <!-- ---------- 1.0.4b ---------- -->
