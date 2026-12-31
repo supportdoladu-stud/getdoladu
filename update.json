@@ -1,5 +1,5 @@
 {
-  "version": "1.05",
-  "notes": "A new native 3D View, UV Editor and BAKE written in Rust: much heavier models stay smooth. UV Editor: UDIM tile grid, ALT shortest path, RAZOR box select, fast STITCH. BAKE: clickable CHECK reports, CHECK LIST, BAKE RESULT on the model, time passed, overwrite or keep both, FAST AO. Pivot at the centre or the bottom. ERRORS: STARS 6+. DoLadu now runs on Python 3.14.",
+  "version": "1.05b",
+  "notes": "New: LOD GENERATOR, CORRECT in the 2D Full Preview (AUTO, curve, colour wheels, masks) and BATCH CORRECTION for sequences. FIT TO TARGET turns and scales a model for the program it goes to, so it stands upright at its real size. Broken texture paths inside FBX, OBJ and Maya files are found and relinked. The right click in ERRORS opens the faces in Maya or Blender. Safer files: a file another program is still writing is left alone, and UNDO covers stopped tools too. Skin weights arrive in Transfer Attributes. Clearer charts, many fixes in the UV Editor and BAKE.",
   "url": "https://polar.sh/doladu/portal"
 }

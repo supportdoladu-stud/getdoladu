@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://getdoladu.com/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://getdoladu.com/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://getdoladu.com/eula.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://getdoladu.com/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://getdoladu.com/refunds.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://getdoladu.com/legal.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/check-mesh-errors.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/flipped-normals.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/directx-vs-opengl-normal-map.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/open-edges.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/wrong-scale-after-import.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/non-manifold-edges.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/ngons.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/uv-overlaps-and-padding.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/texel-density.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/pivot-not-at-origin.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/texture-power-of-two.html</loc><lastmod>2026-12-10</lastmod></url>
-  <url><loc>https://getdoladu.com/guides/bake-looks-wrong.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/check-mesh-errors.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/flipped-normals.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/directx-vs-opengl-normal-map.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/open-edges.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/wrong-scale-after-import.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/non-manifold-edges.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/ngons.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/uv-overlaps-and-padding.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/texel-density.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/pivot-not-at-origin.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/texture-power-of-two.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/bake-looks-wrong.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/blender-to-unreal-export-settings.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/why-is-my-model-black.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/texture-stretching.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/guides/missing-or-pink-textures.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://getdoladu.com/test-files/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

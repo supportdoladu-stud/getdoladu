@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/doladu_256.png">
 <link rel="apple-touch-icon" href="assets/doladu_256.png">
 
-<link rel="stylesheet" href="css/portal.css?v=47">
+<link rel="stylesheet" href="css/portal.css?v=51">
 <script>document.documentElement.className+=" js-reveal";</script>
 <script type="application/ld+json">
 {
@@ -36,7 +36,7 @@
   "description": "DoLadu is offline 3D asset QA for Windows: finds flipped normals, UV overlaps, texel density and texture size problems, checks Unreal readiness, fixes what it can. Nothing leaves your machine.",
   "applicationCategory": "DesignApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.05",
+  "softwareVersion": "1.05b",
   "image": "https://getdoladu.com/assets/og-doladu-v2.jpg",
   "author": {
     "@type": "Person",
@@ -412,7 +412,7 @@
                 </div>
                 <div class="split__media reveal reveal--right">
                     <div class="sec" style="--sec-line:#A3CBF5">
-                        <div class="sec-title" style="--sec-accent:#A3CBF5">Reading an OBJ · 1 million quads</div>
+                        <div class="sec-title" style="--sec-accent:#A3CBF5">Reading an OBJ · 1 million quads<a class="star" href="#speed-note" aria-label="See footnote">*</a></div>
                         <div class="perf">
                             <div class="perf__row">
                                 <span class="perf__label">trimesh</span>
@@ -432,8 +432,30 @@
                             Engine benchmark, file parsing only, 4-core Linux virtual machine, trimesh 5.1.
                             Your machine and your files will differ.
                         </p>
+                        <p class="perf__note" id="speed-note"><span class="star">*</span> Want to check us? A separate test on our own mesh, against Maya 2026: <a class="txt-link" href="test-files/">model, scripts and results</a>.</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============ КАРУСЕЛЬ СКРІНІВ (кадри: js/tour.js) ============ -->
+    <section class="tour-sec" id="tour">
+        <div class="container">
+            <p class="kicker reveal">Look around</p>
+            <h2 class="h-big reveal" data-delay="1" style="margin-bottom:40px">One place<br>for <span class="c-gold">all of it</span>.</h2>
+        </div>
+        <div class="tour" tabindex="0" role="group" aria-roledescription="carousel" aria-label="DoLadu screens">
+            <div class="tour__stage"></div>
+            <div class="tour__caption" aria-live="polite">
+                <h3 class="tour__title"></h3>
+                <p class="tour__text"></p>
+            </div>
+            <div class="tour__nav">
+                <button class="tour__btn" type="button" data-dir="-1" aria-label="Previous screen">&#8592;</button>
+                <span class="tour__count"></span>
+                <button class="tour__btn" type="button" data-dir="1" aria-label="Next screen">&#8594;</button>
             </div>
         </div>
     </section>
@@ -964,11 +986,71 @@
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-104" aria-controls="upd-104" aria-selected="false" data-v="1.0.4"><b>1.0.4</b><span>17 Nov 2026</span></button>
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-104a" aria-controls="upd-104a" aria-selected="false" data-v="1.0.4a"><b>1.0.4a</b><span>30 Nov 2026</span></button>
                 <button class="upd-tab" type="button" role="tab" id="upd-tab-104b" aria-controls="upd-104b" aria-selected="false" data-v="1.0.4b"><b>1.0.4b</b><span>1 Dec 2026</span></button>
-                <button class="upd-tab is-active" type="button" role="tab" id="upd-tab-105" aria-controls="upd-105" aria-selected="true" data-v="1.0.5"><b>1.0.5</b><span>10 Dec 2026 · latest</span></button>
+                <button class="upd-tab" type="button" role="tab" id="upd-tab-105" aria-controls="upd-105" aria-selected="false" data-v="1.0.5"><b>1.0.5</b><span>10 Dec 2026</span></button>
+                <button class="upd-tab is-active" type="button" role="tab" id="upd-tab-105b" aria-controls="upd-105b" aria-selected="true" data-v="1.0.5b"><b>1.0.5b</b><span>30 Dec 2026 · latest</span></button>
             </div>
 
             <!-- ---------- 1.0.5 ---------- -->
-            <div class="upd-panel" id="upd-105" role="tabpanel" aria-labelledby="upd-tab-105">
+            <div class="upd-panel" id="upd-105b" role="tabpanel" aria-labelledby="upd-tab-105b">
+                <div class="rel">
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--pink)">Fit to target</h3>
+                        <ul>
+                            <li>FIT TO TARGET replaces FIX AXIS: pick Unreal, Unity, Blender, Maya or another target and see how the model arrives there, standing or lying down, and how big. One press turns and scales it, with Undo.</li>
+                            <li>A new window shows the model now and after FIT, beside a coin, a can, a person or a house. Know the real size? Type it.</li>
+                            <li>An FBX saved with Z up can now be moved, turned and scaled too.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--info)">New tools</h3>
+                        <ul>
+                            <li>LOD GENERATOR: lighter copies of one mesh, several or a whole folder. FBX and GLB keep the skeleton, blend shapes and animation.</li>
+                            <li>CORRECT in the 2D Full Preview: AUTO, sliders, tone curve, colour wheels, looks and masks, saved as a copy.</li>
+                            <li>BATCH CORRECTION for many images and whole sequences, without flicker.</li>
+                        </ul>
+                    </div>
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--a-ue5)">Textures and files</h3>
+                        <ul>
+                            <li>Broken texture paths inside FBX, OBJ and Maya .ma files are listed, and RELINK points them at the picture of the same name.</li>
+                            <li>A file another program is still writing is left alone, and a version you save elsewhere while a tool runs stays.</li>
+                            <li>New in the Changelog: files saved by Maya, Blender, Photoshop and others, listed within seconds.</li>
+                        </ul>
+                        <h3 class="rel__h" style="--c:var(--warn)">3D View</h3>
+                        <ul>
+                            <li>The full ERRORS list comes several times sooner on heavy models: 900,000 faces went from 24 s to under 7.5 s.</li>
+                            <li>Right-click a row in ERRORS to open the file in Maya or Blender with those faces selected.</li>
+                            <li>LOD0 / LOD1 / LOD2 switch in one press.</li>
+                        </ul>
+                    </div>
+                </div>
+                <details class="rel__more">
+                    <summary><span>Show more of 1.0.5b</span><i aria-hidden="true"></i></summary>
+                    <div class="rel rel--plain">
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--pink)">Checks and safety</h3>
+                        <ul>
+                            <li>Clearer charts in Polycount Budget, Material Slots, Level Streaming, File Sizes, Render Cost, LOD Validator and Time per Asset.</li>
+                            <li>Undo now also covers tools stopped with Esc.</li>
+                            <li>Renaming a mesh renames its UCX_ collision files too.</li>
+                            <li>Export to Unreal turns and scales OBJ copies for Unreal.</li>
+                            <li>A new delivery sheet for a model: PNG or PDF.</li>
+                        </ul>
+                    </div>
+                    <div class="rel__col">
+                        <h3 class="rel__h" style="--c:var(--info)">UV Editor and BAKE</h3>
+                        <ul>
+                            <li>No tool lays islands over others silently any more.</li>
+                            <li>STACK keeps stacked copies together on PACK; Auto seams are faster on many-part models.</li>
+                            <li>Bakes in groups, UDIM tiles or texture sets share one scale for curvature, AO, thickness, position and height.</li>
+                            <li>The bake result names what is missing from the maps, and Stop keeps every finished group and tile.</li>
+                            <li>Transfer Attributes now carries skin weights.</li>
+                            <li>Moodboard: a Marker button with 38 ready names, and a new look for notes and tags.</li>
+                        </ul>
+                    </div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="upd-panel" id="upd-105" role="tabpanel" aria-labelledby="upd-tab-105" hidden>
                 <div class="rel">
                     <div class="rel__col">
                         <h3 class="rel__h" style="--c:var(--ok)">Find it, fix it</h3>
@@ -1642,6 +1724,7 @@
 <button type="button" class="totop" id="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
 
 <script src="js/grid.js?v=3"></script>
-<script src="js/portal.js?v=17"></script>
+<script src="js/portal.js?v=18"></script>
+<script src="js/tour.js?v=1"></script>
 </body>
 </html>

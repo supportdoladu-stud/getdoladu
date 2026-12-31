@@ -22,6 +22,7 @@ Polycount over budget; non-planar faces inside an FBX; missing frames in a seque
 - [Refund policy](https://getdoladu.com/refunds.html)
 - [Licence](https://getdoladu.com/eula.html)
 - [Privacy](https://getdoladu.com/privacy.html)
+- [Test files: compare with Maya yourself](https://getdoladu.com/test-files/)
 
 ## Guides
 - [Why a bake comes out wrong, and how to check before you bake](https://getdoladu.com/guides/bake-looks-wrong.html)
@@ -37,6 +38,10 @@ Polycount over budget; non-planar faces inside an FBX; missing frames in a seque
 - [Texture sizes in Unreal: power of two, and how to fix a whole folder](https://getdoladu.com/guides/texture-power-of-two.html)
 - [UV overlaps, stretching and padding: how to find and fix them](https://getdoladu.com/guides/uv-overlaps-and-padding.html)
 - [Model imports 100x too big or too small into Unreal: how to check](https://getdoladu.com/guides/wrong-scale-after-import.html)
+- [Blender to Unreal FBX export settings (scale, axis, names)](https://getdoladu.com/guides/blender-to-unreal-export-settings.html)
+- [Why is my model black? Causes and fixes](https://getdoladu.com/guides/why-is-my-model-black.html)
+- [Texture stretching: how to find and fix it](https://getdoladu.com/guides/texture-stretching.html)
+- [Missing or pink textures: how to fix them](https://getdoladu.com/guides/missing-or-pink-textures.html)
 
 ## Contact
 - support@getdoladu.com
