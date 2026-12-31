@@ -331,7 +331,7 @@
         document.addEventListener('click', function (e) {
             var t = e.target;
             if (t.closest && t.closest('.zoom')) return;
-            var fig = t.closest && t.closest('.shot');
+            var fig = t.closest && t.closest('.shot, .tour__item');
             if (fig && fig.querySelector('img') && t.tagName === 'IMG') open(fig);
         });
         img.addEventListener('click', function (e) { e.stopPropagation(); close(); });

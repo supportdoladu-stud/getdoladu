@@ -1348,3 +1348,31 @@ body{ overflow-x:clip; }
 }
 
 .plans__foot a, .plan-list a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- КАРУСЕЛЬ СКРІНІВ ---------- */
+.tour-sec{ overflow:hidden; text-align:center; }
+.tour{ --w:min(760px, 82vw, 80vh); }
+.tour__stage{ position:relative; height:calc(var(--w) * .767 + 20px); perspective:1700px; touch-action:pan-y; user-select:none; }
+.tour__item{ position:absolute; left:50%; top:0; width:var(--w); margin:0 0 0 calc(var(--w) / -2);
+    transform:translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r));
+    transition:transform .6s cubic-bezier(.22,.8,.24,1), opacity .4s, filter .4s; cursor:pointer; filter:brightness(.45); }
+.tour__item img{ display:block; width:100%; aspect-ratio:2700 / 2070; object-fit:cover; border-radius:18px; border:1px solid rgba(255,255,255,.14); -webkit-user-drag:none; }
+.tour__item.is-on{ filter:none; cursor:zoom-in; }
+.tour__item.is-far{ opacity:0; pointer-events:none; }
+.tour__caption{ min-height:118px; margin-top:22px; padding:0 16px; }
+.tour__title{ font-size:clamp(24px,3vw,38px); margin:0 0 8px; }
+.tour__text{ margin:0 auto; max-width:56ch; opacity:.75; }
+.tour__nav{ display:flex; justify-content:center; align-items:center; gap:18px; margin-top:14px; }
+.tour__btn{ width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.22); background:transparent; color:inherit; font-size:20px; cursor:pointer; }
+.tour__btn:hover{ border-color:var(--pink); }
+.tour__count{ min-width:8ch; font-variant-numeric:tabular-nums; opacity:.7; }
+@media (prefers-reduced-motion:reduce){ .tour__item{ transition:none; } }
+
+/* ---------- ТЕСТОВІ ФАЙЛИ ---------- */
+.tbl{ overflow-x:auto; margin:18px 0; }
+.tbl table{ border-collapse:collapse; width:100%; font-size:14px; }
+.tbl th, .tbl td{ border-bottom:1px solid rgba(255,255,255,.14); padding:9px 12px; text-align:left; vertical-align:top; }
+.guide pre{ overflow-x:auto; padding:14px 16px; border:1px solid rgba(255,255,255,.14); border-radius:12px; }
+.txt-link{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
+
+.star{ color:var(--info); text-decoration:none; margin-left:3px; font-size:1.3em; line-height:0; }

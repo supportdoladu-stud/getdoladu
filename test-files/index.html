@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test files: check DoLadu against Maya yourself | DoLadu</title>
+<meta name="description" content="Download a real test mesh and two scripts, then repeat the DoLadu and Maya comparison: error counts, reading speed and where Maya is faster.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://getdoladu.com/test-files/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getdoladu.com/test-files/">
+<meta property="og:title" content="Test files: check DoLadu against Maya yourself">
+<meta property="og:description" content="Download a real test mesh and two scripts, then repeat the DoLadu and Maya comparison: error counts, reading speed and where Maya is faster.">
+<meta property="og:image" content="https://getdoladu.com/assets/og-doladu-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DoLaduSoftware">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/doladu_256.png">
+<link rel="stylesheet" href="/css/portal.css?v=51">
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+    <div class="scene__base"></div>
+    <div class="blob blob--purple"></div>
+    <div class="blob blob--cyan"></div>
+    <canvas id="neuralCanvas"></canvas>
+    <div class="scene__dim"></div>
+    <div class="scene__noise"></div>
+    <div class="scene__vig"></div>
+</div>
+<header class="topbar is-cta is-stuck" id="topbar">
+    <div class="container topbar__in">
+        <a class="brand" href="/" aria-label="DoLadu"><img src="/assets/doladu_lockup.svg" alt="DoLadu"></a>
+        <nav class="topnav" aria-label="Site"><a href="/">Home</a><a href="/guides/check-mesh-errors.html">Guides</a></nav>
+        <div class="topbar__right">
+            <a class="btn btn--primary" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer"><svg class="ico-tick" viewBox="2.95 13.38 94.1 94.1" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#f7d53e"/><stop offset="1" stop-color="#dcae1c"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e73a3"/><stop offset="1" stop-color="#7ba3d4"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33a68"/><stop offset="1" stop-color="#e0568a"/></linearGradient></defs><path d="M15.274 46.796L36.000 58.760L84.729 30.624L91.274 58.325L36.000 90.240L8.729 74.497Z" fill="#c33a68"/><path d="M88.572 46.885L36.000 77.240L36.000 90.240L91.274 58.325Z" fill="url(#p)"/><path d="M36.000 77.240L11.432 63.057L8.729 74.497L36.000 90.240Z" fill="url(#b)"/><path d="M15.274 46.796L36.000 58.760L84.729 30.624L88.572 46.885L36.000 77.240L11.432 63.057Z" fill="url(#g)"/></svg> Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</header>
+<div class="wrap">
+<main class="guide">
+    <div class="container">
+        <nav class="guide__crumb" aria-label="Breadcrumb"><a href="/">DoLadu</a> / <span>Test files</span></nav>
+        <p class="kicker kicker--ok">Test files</p>
+        <h1 class="guide__h1">Check DoLadu’s numbers yourself</h1>
+        <div class="guide__body">
+<p>A real production mesh (part of a character crown, exported from Maya), and two small scripts that make harder tests out of it. Everything below was measured on 2026-12-29 with DoLadu 1.05b and Maya 2026, and you can repeat it.</p>
+<p>Two different things are measured, and they are kept apart:</p>
+<ul><li><b>Reading</b> - from the file on disk to a mesh in memory.</li><li><b>Finding errors</b> - the checks that run on that mesh.</li></ul>
+<p><a class="btn btn--primary btn--big" href="doladu-test-crown.zip" download>Download the test files (ZIP)</a></p>
+<h2>The files</h2>
+<div class="tbl"><table><tr><th>File</th><th>Faces</th><th>Triangles</th><th>Size</th><th>What it is for</th></tr><tr><td>Crown_low.obj</td><td>14,213</td><td>27,772</td><td>2 MB</td><td>a real, light model</td></tr><tr><td>known_errors.obj</td><td>19</td><td>38</td><td>4 KB</td><td>one fault put into each piece on purpose</td></tr><tr><td>Crown_x16.obj</td><td>224,792</td><td>449,584</td><td>25 MB</td><td>the crown, every face cut into quads twice</td></tr><tr><td>Crown_x64.obj</td><td>899,168</td><td>1,798,336</td><td>101 MB</td><td>three times</td></tr><tr><td>Crown_x256.obj</td><td>3,596,672</td><td>7,193,344</td><td>428 MB</td><td>four times</td></tr></table></div>
+<p>Only Crown_low.obj is in the folder. Make the others with plain Python 3:</p>
+<pre>python make_test_files.py
+python make_test_files.py heavy      (also Crown_x256.obj)</pre>
+<p>The script prints the right answers: every cut doubles the border edges and the non-manifold edges, so they are known beforehand.</p>
+<h2>1. Are the counts right?</h2>
+<p><b>Crown_low.obj</b> - DoLadu (3D View &gt; ERRORS) and Maya 2026 agree on every row:</p>
+<div class="tbl"><table><tr><th></th><th>Maya 2026</th><th>DoLadu</th></tr><tr><td>Vertices</td><td>14,037</td><td>14,037</td></tr><tr><td>Faces</td><td>14,213</td><td>14,213</td></tr><tr><td>Triangles</td><td>27,772</td><td>27,772</td></tr><tr><td>UVs</td><td>17,863</td><td>17,863</td></tr><tr><td>N-gons</td><td>1</td><td>1</td></tr><tr><td>Non-manifold edges</td><td>1</td><td>1</td></tr><tr><td>Non-manifold vertices</td><td>2</td><td>2</td></tr><tr><td>Border (open) edges</td><td>360</td><td>360</td></tr><tr><td>Zero-area faces</td><td>0</td><td>0</td></tr></table></div>
+<p><b>The heavy files</b> - both programs give the right answer (non-manifold edges / non-manifold vertices / border edges): x16 4 / 5 / 1,440, x64 8 / 9 / 2,880, x256 16 / 17 / 5,760.</p>
+<p>One difference: on x256 DoLadu also marks 153 faces as zero-area, and Maya marks none. They are strips so thin (0.000004 - 0.000008 units) that a game engine, which stores positions as 32-bit floats, keeps them flat. Maya was asked for area alone. Different rules, no mistake on either side.</p>
+<p><b>known_errors.obj</b> - the faults are known, because they were put there:</p>
+<div class="tbl"><table><tr><th>Fault</th><th>Right answer</th><th>DoLadu</th><th>Maya 2026 (the commands in maya_side.py)</th></tr><tr><td>Non-manifold edges</td><td>1</td><td>1</td><td>9 *</td></tr><tr><td>Non-manifold vertices</td><td>3</td><td>3</td><td>11 *</td></tr><tr><td>Open edges</td><td>41</td><td>41</td><td>49 *</td></tr><tr><td>N-gons</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Zero-area faces</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Face written twice</td><td>2 faces</td><td>2 (and the same 2 as overlapping)</td><td>1 lamina face</td></tr><tr><td>Inverted face</td><td>1</td><td>1</td><td>not named *</td></tr><tr><td>Faces crossing each other</td><td>2</td><td>2</td><td>not in these commands</td></tr><tr><td>T-junction</td><td>1</td><td>1</td><td>not in these commands</td></tr><tr><td>Face with no UV area</td><td>1</td><td>1</td><td>not in these commands</td></tr><tr><td>Face mirrored in UV</td><td>1</td><td>1</td><td>not in these commands</td></tr></table></div>
+<p>\* Not an error in Maya. It also counts the 4 edges around an inverted face and the 4 edges of a doubled face as non-manifold, and as border. DoLadu names the cause instead: "inverted", "duplicate". Maya has other tools for some of the last rows; they are not part of this test.</p>
+<h2>2. How fast is the file read?</h2>
+<div class="tbl"><table><tr><th>File</th><th>Maya 2026 import</th><th>DoLadu</th><th></th></tr><tr><td>Crown_low</td><td>0.080 s</td><td>0.013 s</td><td>6x</td></tr><tr><td>Crown_x16</td><td>0.80 s</td><td>0.079 s</td><td>10x</td></tr><tr><td>Crown_x64</td><td>3.22 s</td><td>0.46 s</td><td>7x</td></tr><tr><td>Crown_x256</td><td>13.9 s</td><td>2.2 s</td><td>6x</td></tr></table></div>
+<p>On a light model nobody feels the difference. On a heavy one you do. Maya builds a scene you can edit while it imports; DoLadu builds a mesh to look at and check. The start of Maya (about 5 s) is not counted.</p>
+<h2>3. How fast are the same checks?</h2>
+<p>N-gons, zero-area faces, border edges, non-manifold edges - the mesh is already in memory:</p>
+<div class="tbl"><table><tr><th>File</th><th>Maya 2026</th><th>DoLadu's engine</th></tr><tr><td>Crown_low</td><td>0.004 s</td><td>0.004 s</td></tr><tr><td>Crown_x16</td><td>0.053 s</td><td>0.063 s</td></tr><tr><td>Crown_x64</td><td>0.22 s</td><td>0.28 s</td></tr><tr><td>Crown_x256</td><td>0.88 s</td><td>1.06 s</td></tr></table></div>
+<p><b>No win here: Maya is as fast or a little faster.</b> (Its column also has lamina faces and non-manifold vertices.) Reading and these checks together are still 4 - 6 times faster in DoLadu, because of the reading.</p>
+<h2>4. When does DoLadu's full ERRORS list appear?</h2>
+<p>DoLadu does not stop at those checks. It also looks for inverted faces, overlapping, non-planar and crossing faces, slivers, T-junctions and UV faults, and prepares them to be shown on the model. That takes longer. From opening the file in the 3D View:</p>
+<div class="tbl"><table><tr><th>File</th><th>The model is ready to be drawn</th><th>The full ERRORS list is ready</th></tr><tr><td>Crown_low</td><td>0.07 s</td><td>0.3 s</td></tr><tr><td>Crown_x16</td><td>0.5 s</td><td>2.5 s</td></tr><tr><td>Crown_x64</td><td>0.9 s</td><td>7.5 s **</td></tr><tr><td>Crown_x256</td><td>3.4 s</td><td>36 s **</td></tr></table></div>
+<p>The list is made in the background. These four rows were taken before the last speed-up of the checks, so the current version should not be slower.</p>
+<p>** Over 500,000 faces DoLadu does not run crossing faces, slivers, T-junctions and the UV rows (MORE CHECKS), and says so in the list.</p>
+<h2>Repeat it</h2>
+<ol><li><code>python make_test_files.py</code></li><li>Maya: <code>mayapy maya_side.py Crown_low.obj known_errors.obj Crown_x16.obj Crown_x64.obj</code> - look for the lines that start with RESULT. Nothing is saved.</li><li>DoLadu: open the same files, 3D View &gt; ERRORS, and compare the counts. The times of section 4 on the heavy files can be checked with a stopwatch. The times of sections 2 and 3 were taken inside DoLadu's own code, so you cannot repeat DoLadu's side of them exactly.</li></ol>
+<p>Middle value of 3 - 7 runs, one program at a time (DoLadu on x256, and all of section 4: one run). Windows 11, Intel Core i9-13900HX, 64 GB. The files had been read before, so the disk is not in the numbers. DoLadu was timed from its source code, not from the installed app. Your machine and your files will differ: the same laptop out of its performance mode is 2 - 3 times slower.</p>
+<h2>Terms of use</h2>
+<p>Crown_low.obj, and the files made from it, are provided only for testing: to check DoLadu's results and compare them with other programs. No other use and no redistribution.</p>
+        </div>
+        <aside class="guide__cta">
+            <h2>Check your own model</h2>
+            <p>DoLadu runs offline on Windows. One pass over the project, a score out of 100, a fix where it can and the exact place to look where it can't.</p>
+            <a class="btn btn--primary btn--big" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer"><svg class="ico-tick" viewBox="2.95 13.38 94.1 94.1" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#f7d53e"/><stop offset="1" stop-color="#dcae1c"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e73a3"/><stop offset="1" stop-color="#7ba3d4"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33a68"/><stop offset="1" stop-color="#e0568a"/></linearGradient></defs><path d="M15.274 46.796L36.000 58.760L84.729 30.624L91.274 58.325L36.000 90.240L8.729 74.497Z" fill="#c33a68"/><path d="M88.572 46.885L36.000 77.240L36.000 90.240L91.274 58.325Z" fill="url(#p)"/><path d="M36.000 77.240L11.432 63.057L8.729 74.497L36.000 90.240Z" fill="url(#b)"/><path d="M15.274 46.796L36.000 58.760L84.729 30.624L88.572 46.885L36.000 77.240L11.432 63.057Z" fill="url(#g)"/></svg> Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </aside>
+    </div>
+</main>
+</div>
+<footer>
+    <div class="foot">
+        <span class="foot__links">
+            <a href="/">Home</a>
+            <a href="/guides/check-mesh-errors.html">Guides</a>
+            <a href="/eula.html">Licence</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/refunds.html">Refunds</a>
+            <a href="/legal.html">Legal</a>
+            <a href="mailto:support@getdoladu.com">Support</a>
+            <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer" aria-label="DoLadu on X"><svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </span>
+        <a class="foot__copy" href="https://dpysartsev.art/">© 2026 Dmytro Pysartsev — DoLadu</a>
+    </div>
+</footer>
+<button type="button" class="totop" id="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+<script src="/js/grid.js?v=3"></script>
+<script src="/js/portal.js?v=17"></script>
+</body>
+</html>
