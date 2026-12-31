@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Texel density: how to check it and keep it even", "description": "One part of an asset sharp and another blurry? What texel density is, how to see it as a heat map in DoLadu, and how to even it out.", "url": "https://getdoladu.com/guides/texel-density.html", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Texel density: how to check it and keep it even", "description": "One part of an asset sharp and another blurry? What texel density is, how to see it as a heat map in DoLadu, and how to even it out.", "url": "https://getdoladu.com/guides/texel-density.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Texel density", "item": "https://getdoladu.com/guides/texel-density.html"}]}</script>
 </head>
 <body>
@@ -50,6 +50,8 @@
         <div class="guide__body">
 <h2>What texel density is</h2>
 <p>Texel density is how many texture pixels cover a unit of surface. If one island is scaled bigger in UV space than another, it gets more pixels, so the model looks inconsistent. Props in the same scene should share a density.</p>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--gold"><h3>By hand</h3><p>Scale islands in your UV tool to a common density, then pack.</p></div>
 <h2>How to find it in DoLadu</h2>
 <ol>
 <li><b>3D VIEW → Errors → TEXEL HEAT</b>: the model is coloured by density, so uneven parts stand out.</li>
@@ -57,11 +59,10 @@
 <li>The <b>UV Editor audit</b> flags “texel density off its island” and shows texel heat on the layout and the model. It works after any edit.</li>
 </ol>
 <figure class="shot"><img src="/guides/img/texel-density-heat.jpg" srcset="/guides/img/texel-density-heat-1100.webp 1100w, /guides/img/texel-density-heat-1700.webp 1700w, /guides/img/texel-density-heat.jpg 3837w" sizes="(max-width: 900px) 94vw, 860px" width="3837" height="2079" loading="lazy" decoding="async" alt="DoLadu UV Editor with texel density heat: two large islands in pink and the rest in blue, with the heat scale"><figcaption><b>Texel density heat</b>: against the set's median, the large islands in pink are far denser than the rest.</figcaption></figure>
-<h2>How to fix</h2>
+<h2>How to fix it in DoLadu</h2>
 <div class="fixbox"><h3>In DoLadu</h3><p>In the UV Editor, <b>Pack</b> offers an equal-texel-density option, and the audit's <b>FIX ALL</b> includes uneven density. Check the result with TEXEL HEAT.</p></div>
-<div class="fixbox fixbox--gold"><h3>By hand</h3><p>Scale islands in your UV tool to a common density, then pack.</p></div>
 <p>Sizes depend on the unit of the file. For OBJ, STL and PLY, which do not state one, set <b>3D View → Scene → SCENE UNIT</b>.</p>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/uv-overlaps-and-padding.html"><b>UV overlaps and padding</b></a><a href="/guides/wrong-scale-after-import.html"><b>Wrong scale after import</b></a></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/uv-overlaps-and-padding.html"><b>UV overlaps and padding</b></a><a href="/guides/wrong-scale-after-import.html"><b>Wrong scale after import</b></a><a href="/guides/texture-stretching.html"><b>Texture stretching</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>

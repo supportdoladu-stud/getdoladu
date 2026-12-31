@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "“Lightmap UVs are overlapping” in Unreal: how to find and fix it", "description": "Unreal warns about overlapping lightmap UVs or the lighting build is blotchy. How to audit the second UV set in DoLadu, generate a new one, and fix it in Unreal.", "url": "https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "“Lightmap UVs are overlapping” in Unreal: how to find and fix it", "description": "Unreal warns about overlapping lightmap UVs or the lighting build is blotchy. How to audit the second UV set in DoLadu, generate a new one, and fix it in Unreal.", "url": "https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Lightmap UVs overlapping", "item": "https://getdoladu.com/guides/lightmap-uv-overlap-unreal.html"}]}</script>
 </head>
 <body>
@@ -50,6 +50,9 @@
         <div class="guide__body">
 <h2>Why lightmap UVs overlap</h2>
 <p>Baked lighting needs its own UV set where no two faces share the same space, with some padding between islands. Texture UVs often overlap on purpose (mirrored or tiled parts), and that is fine for textures, not for lightmaps. Unreal's generator can repack, but it does not cut islands, so a badly laid out source cannot be repaired by it.</p>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--teal"><h3>In Unreal</h3><p>In the static mesh editor, check that the lightmap coordinate index points to the right UV channel, or regenerate with a higher <b>Min Lightmap Resolution</b> (this controls the space between islands). Generation only works from a reasonably laid out source.</p></div>
+<div class="fixbox fixbox--gold"><h3>By hand</h3><p>Make a second UV set in your modelling app with no overlaps.</p></div>
 <h2>How to find it in DoLadu</h2>
 <ol>
 <li>Open the <b>UE TOOLS</b> tab, section <b>ENGINE AUDITS</b>, and press <b>LIGHTMAP UV (UV2) AUDIT</b>. It reports whether a second UV set exists, whether it stays inside 0–1, whether islands overlap, and the padding.</li>
@@ -59,11 +62,9 @@
 <figure class="shot"><img src="/guides/img/ue-readiness-lightmap-uv.jpg" srcset="/guides/img/ue-readiness-lightmap-uv-1100.webp 1100w, /guides/img/ue-readiness-lightmap-uv-1700.webp 1700w, /guides/img/ue-readiness-lightmap-uv.jpg 3831w" sizes="(max-width: 900px) 94vw, 860px" width="3831" height="2083" loading="lazy" decoding="async" alt="DoLadu UE Readiness Check report listing meshes, with lightmap UV rows such as 211 overlapping faces and only 1 UV set, the engine will generate one"><figcaption><b>UE TOOLS → UE Readiness Check</b>: the LIGHTMAP UV row names the overlapping faces, or says there is only one UV set.</figcaption></figure>
 <p>This Unreal audit is not the UV Editor's audit. To look at overlaps on a layout, the UV Editor has its own <b>Audit</b>: islands lying on top of each other are listed with a count and shown in red on the layout.</p>
 <figure class="shot"><img src="/guides/img/uv-audit-overlapping-islands.jpg" srcset="/guides/img/uv-audit-overlapping-islands-1100.webp 1100w, /guides/img/uv-audit-overlapping-islands-1700.webp 1700w, /guides/img/uv-audit-overlapping-islands.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2071" loading="lazy" decoding="async" alt="DoLadu UV Editor audit panel with islands on top of each other highlighted in red on the UV layout of a crown model"><figcaption><b>UV Editor → Audit</b>: “Islands on top of each other” with a count, and the faces in red on the layout and on the model.</figcaption></figure>
-<h2>How to fix</h2>
+<h2>How to fix it in DoLadu</h2>
 <div class="fixbox"><h3>In DoLadu</h3><p>In <b>UE TOOLS → ENGINE AUDITS</b>, choose a <b>LIGHTMAP PX</b> size and press <b>MAKE LIGHTMAP UV (SECOND UV SET)</b>. It writes a new FBX beside the mesh with a second set called <i>lightmap</i> where every face has its own place. The main UVs are not touched. The mesh needs main UVs first.</p></div>
-<div class="fixbox fixbox--teal"><h3>In Unreal</h3><p>In the static mesh editor, check that the lightmap coordinate index points to the right UV channel, or regenerate with a higher <b>Min Lightmap Resolution</b> (this controls the space between islands). Generation only works from a reasonably laid out source.</p></div>
-<div class="fixbox fixbox--gold"><h3>By hand</h3><p>Make a second UV set in your modelling app with no overlaps.</p></div>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b></a><a href="/guides/wrong-scale-after-import.html"><b>Wrong scale after import</b></a></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b></a><a href="/guides/wrong-scale-after-import.html"><b>Wrong scale after import</b></a><a href="/guides/blender-to-unreal-export-settings.html"><b>Blender to Unreal export</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>

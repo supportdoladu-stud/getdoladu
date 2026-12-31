@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to check a 3D model for mesh errors before export", "description": "Find flipped normals, n-gons, open edges and non-manifold geometry in one pass with DoLadu's 3D View ERRORS panel, and see which ones it can fix.", "url": "https://getdoladu.com/guides/check-mesh-errors.html", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to check a 3D model for mesh errors before export", "description": "Find flipped normals, n-gons, open edges and non-manifold geometry in one pass with DoLadu's 3D View ERRORS panel, and see which ones it can fix.", "url": "https://getdoladu.com/guides/check-mesh-errors.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Check mesh errors", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}]}</script>
 </head>
 <body>
@@ -62,9 +62,9 @@
 <figure class="shot"><img src="/guides/img/mesh-errors-show-all.jpg" srcset="/guides/img/mesh-errors-show-all-1100.webp 1100w, /guides/img/mesh-errors-show-all-1700.webp 1700w, /guides/img/mesh-errors-show-all.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2079" loading="lazy" decoding="async" alt="DoLadu 3D View with the Errors panel open: n-gons, non-manifold, inverted normals, open edges, overlapping faces and normals each listed with a count and shown on a crown model"><figcaption><b>3D View → Errors → SHOW ALL ERRORS</b> on a model broken on purpose: every kind of error in its own colour, with a count.</figcaption></figure>
 <p>Right-click N-GONS, NON-MANIFOLD, INVERTED or DEGENERATE to open the file in Maya or Blender with those faces selected, or to copy a script for a program that is already open.</p>
 <h2>What DoLadu fixes, and what you do by hand</h2>
-<div class="fixbox"><h3>DoLadu can fix (OBJ), from the same panel</h3><p><b>FIX</b> next to N-GONS, INVERTED NORMALS and NORMALS. With <b>ON A COPY</b> on, the original is untouched. Open edges can be closed with <b>CHOOSE TO FIX</b>. <b>FIX ALL VISIBLE</b> runs every available fix at once, with one Undo.</p></div>
-<div class="fixbox"><h3>DoLadu can fix (OBJ and FBX)</h3><p>Non-manifold geometry: <b>FIX</b> splits the points where parts touch, without removing faces. An inner wall is still better deleted by hand.</p></div>
+<div class="fixbox"><h3>DoLadu can fix (OBJ and binary FBX), from the same panel</h3><p><b>FIX</b> next to N-GONS, INVERTED NORMALS and NORMALS. With <b>ON A COPY</b> on, the original is untouched. Open edges can be closed with <b>CHOOSE TO FIX</b>. <b>FIX ALL VISIBLE</b> runs every available fix at once, with one Undo.</p><p>Non-manifold geometry: <b>FIX</b> splits the points where parts touch, without removing faces. An inner wall is still better deleted by hand.</p></div>
 <p>Every fix is journaled: <b>CHANGELOG | QA → FILE OPERATIONS</b>, and <b>UNDO</b> brings the file back.</p>
+<p>Want to check the counts yourself? Take our <a class="txt-link" href="/test-files/">test mesh and compare DoLadu with Maya</a>.</p>
 <h2>Guides for each error</h2>
 <div class="guide__cards">
 <a href="/guides/flipped-normals.html"><b>Flipped normals</b><span>Dark, see-through or inside-out faces.</span></a>
@@ -79,6 +79,10 @@
 <a href="/guides/pivot-not-at-origin.html"><b>Pivot not at the origin</b><span>Strange rotation, floating props.</span></a>
 <a href="/guides/texture-power-of-two.html"><b>Texture sizes</b><span>No streaming, no mip maps.</span></a>
 <a href="/guides/bake-looks-wrong.html"><b>Bake looks wrong</b><span>Skew, bleeding and black spots.</span></a>
+<a href="/guides/blender-to-unreal-export-settings.html"><b>Blender to Unreal export</b><span>Scale, axis, smoothing and names.</span></a>
+<a href="/guides/why-is-my-model-black.html"><b>Model is black</b><span>Light, material or flipped faces.</span></a>
+<a href="/guides/texture-stretching.html"><b>Texture stretching</b><span>Smeared details and uneven checkers.</span></a>
+<a href="/guides/missing-or-pink-textures.html"><b>Missing or pink textures</b><span>Broken paths or the wrong shader.</span></a>
 </div>
         
         </div>

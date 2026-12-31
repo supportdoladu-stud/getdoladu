@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What are n-gons and why they break shading, bakes and exports", "description": "Odd shading on a flat face or creases in a bake? How to find n-gons with DoLadu, fix them on OBJ, and clean them by hand in Blender or Maya.", "url": "https://getdoladu.com/guides/ngons.html", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What are n-gons and why they break shading, bakes and exports", "description": "Odd shading on a flat face or creases in a bake? How to find n-gons with DoLadu, fix them on OBJ, and clean them by hand in Blender or Maya.", "url": "https://getdoladu.com/guides/ngons.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "N-gons", "item": "https://getdoladu.com/guides/ngons.html"}]}</script>
 </head>
 <body>
@@ -50,6 +50,9 @@
         <div class="guide__body">
 <h2>Why n-gons cause trouble</h2>
 <p>An n-gon is a face with more than four corners. Engines triangulate it for you, and a concave or non-planar n-gon can be cut in a way you did not intend, so the shading changes between programs.</p>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--gold"><h3>By hand in Blender</h3><p><b>Select → Select All by Trait → Faces by Sides</b>, set the number to 4 with “greater than”, then rebuild those faces as quads.</p></div>
+<div class="fixbox fixbox--gold"><h3>By hand in Maya</h3><p><b>Mesh → Cleanup</b>, with the option for faces with more than four sides.</p></div>
 <h2>How to find them in DoLadu</h2>
 <ol>
 <li>Open the mesh in <b>3D VIEW → Errors</b> and press <b>N-GONS</b>.</li>
@@ -57,11 +60,9 @@
 </ol>
 <figure class="shot"><img src="/guides/img/ngons-closeup.jpg" srcset="/guides/img/ngons-closeup-1100.webp 1100w, /guides/img/ngons-closeup-1700.webp 1700w, /guides/img/ngons-closeup.jpg 3837w" sizes="(max-width: 900px) 94vw, 860px" width="3837" height="2077" loading="lazy" decoding="async" alt="Close-up in DoLadu 3D View of a belt model with n-gon faces painted yellow"><figcaption><b>N-GONS</b> up close: the faces with more than four corners are painted yellow on the model.</figcaption></figure>
 <figure class="shot"><img src="/guides/img/mesh-errors-show-all.jpg" srcset="/guides/img/mesh-errors-show-all-1100.webp 1100w, /guides/img/mesh-errors-show-all-1700.webp 1700w, /guides/img/mesh-errors-show-all.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2079" loading="lazy" decoding="async" alt="DoLadu 3D View with the Errors panel open, the N-GONS row counting one n-gon with one extra vertex dotted"><figcaption><b>3D View → Errors</b>: the <b>N-GONS</b> row on top shows the count, beside the other kinds of error.</figcaption></figure>
-<h2>How to fix</h2>
-<div class="fixbox"><h3>In DoLadu (OBJ)</h3><p>Press <b>FIX</b> next to N-GONS. Vertices left on a straight line are removed, then each n-gon is cut into quads plus a triangle along its own corners. No point moves. Keep <b>ON A COPY</b> on to leave the original alone. One Undo in <b>CHANGELOG | QA → FILE OPERATIONS</b>.</p></div>
-<div class="fixbox fixbox--blue"><h3>DoLadu only counts them (FBX)</h3><p>On FBX files DoLadu counts and shows n-gons. Clean them in your modelling app.</p></div>
-<div class="fixbox fixbox--gold"><h3>By hand in Blender</h3><p><b>Select → Select All by Trait → Faces by Sides</b>, set the number to 4 with “greater than”, then rebuild those faces as quads.</p></div>
-<div class="fixbox fixbox--gold"><h3>By hand in Maya</h3><p><b>Mesh → Cleanup</b>, with the option for faces with more than four sides.</p></div>
+<h2>How to fix it in DoLadu</h2>
+<div class="fixbox"><h3>In DoLadu (OBJ and binary FBX)</h3><p>Press <b>FIX</b> next to N-GONS. Vertices left on a straight line are removed, then each n-gon is cut into quads plus a triangle along its own corners. No point moves. Keep <b>ON A COPY</b> on to leave the original alone. One Undo in <b>CHANGELOG | QA → FILE OPERATIONS</b>.</p></div>
+<div class="fixbox fixbox--blue"><h3>When the file is refused</h3><p>ASCII FBX, and some skinned or morph-target files, are left unchanged and the message says why. Clean those in your modelling app.</p></div>
 <p>Whether n-gons matter depends on the asset: flat, planar n-gons on a hard-surface prop are often harmless; on a deforming character they are not.</p>
         <h2>Related</h2><div class="guide__cards"><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b></a><a href="/guides/non-manifold-edges.html"><b>Non-manifold edges</b></a></div>
         </div>

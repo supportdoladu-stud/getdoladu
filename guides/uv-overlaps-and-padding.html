@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "UV overlaps, stretching and padding: how to find and fix them", "description": "Textures smear, bakes bleed or UVs fall outside 0-1? Audit overlaps, stretching and padding in DoLadu's UV Editor and fix them.", "url": "https://getdoladu.com/guides/uv-overlaps-and-padding.html", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "UV overlaps, stretching and padding: how to find and fix them", "description": "Textures smear, bakes bleed or UVs fall outside 0-1? Audit overlaps, stretching and padding in DoLadu's UV Editor and fix them.", "url": "https://getdoladu.com/guides/uv-overlaps-and-padding.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "UV overlaps and padding", "item": "https://getdoladu.com/guides/uv-overlaps-and-padding.html"}]}</script>
 </head>
 <body>
@@ -50,15 +50,16 @@
         <div class="guide__body">
 <h2>Why it happens</h2>
 <p>Islands that sit on each other share texture space. Islands too close bleed into each other when mip maps blur the texture. Stretched UVs spread pixels unevenly. Overlap is sometimes intended (mirrored parts that share a texture), which is why a tool should tell you and not assume.</p>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--gold"><h3>By hand</h3><p>Move or re-unwrap the stacked islands, then pack with padding that matches your bake size.</p></div>
 <h2>How to find them in DoLadu</h2>
 <p>Open the UV Editor from the <b>UV</b> button of the 3D View. Its <b>Audit</b> counts problem faces by kind and lights them on the layout and on the model: flipped, stretched, texel density off its island, folded over itself, islands on each other, no UV area, too close, outside 0–1.</p>
 <p>It also shows distortion heat, shell borders and <b>UV identity</b> (every island in its own colour). In PROJECT TOOLS, <b>UV PADDING CHECKER</b> measures the gaps between islands per material and UDIM tile.</p>
 <figure class="shot"><img src="/guides/img/uv-audit-all-problems.jpg" srcset="/guides/img/uv-audit-all-problems-1100.webp 1100w, /guides/img/uv-audit-all-problems-1700.webp 1700w, /guides/img/uv-audit-all-problems.jpg 3828w" sizes="(max-width: 900px) 94vw, 860px" width="3828" height="2080" loading="lazy" decoding="async" alt="DoLadu UV Editor audit with flipped, stretched, overlapping and too close faces highlighted on the UV layout"><figcaption><b>UV Editor → Audit</b>: every kind of problem face switched on at once, with the totals under the layout.</figcaption></figure>
 <figure class="shot"><img src="/guides/img/uv-audit-too-close.jpg" srcset="/guides/img/uv-audit-too-close-1100.webp 1100w, /guides/img/uv-audit-too-close-1700.webp 1700w, /guides/img/uv-audit-too-close.jpg 3832w" sizes="(max-width: 900px) 94vw, 860px" width="3832" height="2079" loading="lazy" decoding="async" alt="DoLadu UV Editor audit showing faces that are too close to each other in yellow"><figcaption><b>Too close</b>: islands with too little padding, marked on the layout.</figcaption></figure>
-<h2>How to fix</h2>
+<h2>How to fix it in DoLadu</h2>
 <div class="fixbox"><h3>In DoLadu</h3><p>In the audit's FIX group, <b>FIX ALL</b> puts right flipped, stretched and folded faces, uneven density, islands on top of each other, too close and outside 0–1 in one go. <b>Fix the shape</b> and <b>Fix the layout</b> do half each. The note says how many problem faces there were before and after. UNWRAP and OPTIMIZE keep each island's place, size and turn.</p></div>
-<div class="fixbox fixbox--gold"><h3>By hand</h3><p>Move or re-unwrap the stacked islands, then pack with padding that matches your bake size.</p></div>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/lightmap-uv-overlap-unreal.html"><b>Lightmap UVs overlapping</b><span>Lightmap UVs overlapping in Unreal</span></a><a href="/guides/texel-density.html"><b>Texel density</b></a></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/lightmap-uv-overlap-unreal.html"><b>Lightmap UVs overlapping</b><span>Lightmap UVs overlapping in Unreal</span></a><a href="/guides/texel-density.html"><b>Texel density</b></a><a href="/guides/texture-stretching.html"><b>Texture stretching</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is my model black? Causes and fixes | DoLadu</title>
+<meta name="description" content="A black model in Blender or Maya usually means lighting, material, normals or doubled faces. How to tell which one in a few minutes.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://getdoladu.com/guides/why-is-my-model-black.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://getdoladu.com/guides/why-is-my-model-black.html">
+<meta property="og:title" content="Why is my model black? Causes and fixes">
+<meta property="og:description" content="A black model in Blender or Maya usually means lighting, material, normals or doubled faces. How to tell which one in a few minutes.">
+<meta property="og:image" content="https://getdoladu.com/assets/og-doladu-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DoLaduSoftware">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/doladu_256.png">
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why is my model black? How to find the cause", "description": "A black model in Blender or Maya usually means lighting, material, normals or doubled faces. How to tell which one in a few minutes.", "url": "https://getdoladu.com/guides/why-is-my-model-black.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Model is black", "item": "https://getdoladu.com/guides/why-is-my-model-black.html"}]}</script>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+    <div class="scene__base"></div>
+    <div class="blob blob--purple"></div>
+    <div class="blob blob--cyan"></div>
+    <canvas id="neuralCanvas"></canvas>
+    <div class="scene__dim"></div>
+    <div class="scene__noise"></div>
+    <div class="scene__vig"></div>
+</div>
+<header class="topbar is-cta is-stuck" id="topbar">
+    <div class="container topbar__in">
+        <a class="brand" href="/" aria-label="DoLadu"><img src="/assets/doladu_lockup.svg" alt="DoLadu"></a>
+        <nav class="topnav" aria-label="Site"><a href="/">Home</a><a href="/guides/check-mesh-errors.html">Guides</a></nav>
+        <div class="topbar__right">
+            <a class="btn btn--primary" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer"><svg class="ico-tick" viewBox="2.95 13.38 94.1 94.1" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#f7d53e"/><stop offset="1" stop-color="#dcae1c"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e73a3"/><stop offset="1" stop-color="#7ba3d4"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33a68"/><stop offset="1" stop-color="#e0568a"/></linearGradient></defs><path d="M15.274 46.796L36.000 58.760L84.729 30.624L91.274 58.325L36.000 90.240L8.729 74.497Z" fill="#c33a68"/><path d="M88.572 46.885L36.000 77.240L36.000 90.240L91.274 58.325Z" fill="url(#p)"/><path d="M36.000 77.240L11.432 63.057L8.729 74.497L36.000 90.240Z" fill="url(#b)"/><path d="M15.274 46.796L36.000 58.760L84.729 30.624L88.572 46.885L36.000 77.240L11.432 63.057Z" fill="url(#g)"/></svg> Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</header>
+<div class="wrap">
+<main class="guide">
+    <div class="container">
+        <nav class="guide__crumb" aria-label="Breadcrumb"><a href="/">DoLadu</a> / <a href="/guides/check-mesh-errors.html">Guides</a> / <a href="/guides/check-mesh-errors.html">Check mesh errors</a> / <span>Model is black</span></nav>
+        <p class="kicker kicker--ok">Guide · Blender and Maya</p>
+        <h1 class="guide__h1">Why is my model black? How to find the cause</h1>
+        <p class="guide__lead">The whole model is black, or only some faces are.</p>
+        <div class="guide__body">
+<h2>Why it happens</h2>
+<p>First look at which part is black.</p>
+<ul>
+<li><b>Everything is black:</b> usually the view or the material. A rendered view with no light and a dark world, or a fully metallic material with nothing to reflect.</li>
+<li><b>Some faces are black or dark:</b> usually the geometry. Flipped normals, two faces in the same place, or broken custom normals.</li>
+<li><b>Black after baking:</b> flipped faces on the low-poly, or a cage that does not cover the high-poly.</li>
+</ul>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--gold"><h3>By hand in Blender</h3><ol>
+<li>Switch to <b>Solid</b> view. If the model looks fine there, the problem is light or material.</li>
+<li>For light: add a light, or check the world color. For material: check Metallic, Base Color and anything plugged into them, including vertex colors.</li>
+<li>Turn on the <b>Face Orientation</b> overlay. Red faces point the wrong way.</li>
+<li>Edit Mode, select all, Mesh → Normals → <b>Recalculate Outside</b>.</li>
+<li>Still dark in patches: Mesh → Clean Up → <b>Merge by Distance</b>, then look for doubled faces.</li>
+<li>Imported model: Object Data properties → Geometry Data → <b>Clear Custom Split Normals Data</b>.</li>
+</ol></div>
+<div class="fixbox fixbox--gold"><h3>By hand in Maya</h3><ul>
+<li>If the viewport is black after pressing 7, there are no lights in the scene. Press 5 or 6.</li>
+<li>Mesh Display → <b>Conform</b> to make the faces agree, or <b>Reverse</b> for selected faces.</li>
+<li>Mesh → <b>Cleanup</b> helps find bad geometry.</li>
+</ul></div>
+<h2>How to find it in DoLadu</h2>
+<ul>
+<li>Open the mesh in <b>3D VIEW → Errors → SHOW ALL ERRORS</b>. Inverted normals turn red, overlapping faces and bad normals get their own colors, with a count for each.</li>
+<li>On OBJ and binary FBX, <b>FIX</b> next to INVERTED NORMALS reverses those faces. Keep <b>ON A COPY</b> on to leave the original alone.</li>
+<li>DoLadu does not check your scene lights or shader nodes. If it finds no geometry errors, look at the light and the material.</li>
+</ul>
+<figure class="shot"><img src="/guides/img/flipped-normals-inverted.jpg" srcset="/guides/img/flipped-normals-inverted-1100.webp 1100w, /guides/img/flipped-normals-inverted-1700.webp 1700w, /guides/img/flipped-normals-inverted.jpg 3835w" sizes="(max-width: 900px) 94vw, 860px" width="3835" height="2083" loading="lazy" decoding="async" alt="DoLadu 3D View with the INVERTED NORMALS layer on: five inverted faces of a crown model shown in red"><figcaption><b>INVERTED NORMALS</b> layer: the five flipped faces are red, with the count in the panel.</figcaption></figure>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/flipped-normals.html"><b>Flipped normals</b></a><a href="/guides/bake-looks-wrong.html"><b>Bake looks wrong</b></a><a href="/guides/check-mesh-errors.html"><b>Check mesh errors</b></a></div>
+        </div>
+        <aside class="guide__cta">
+            <h2>Check your own model</h2>
+            <p>DoLadu runs offline on Windows. One pass over the project, a score out of 100, a fix where it can and the exact place to look where it can't.</p>
+            <a class="btn btn--primary btn--big" href="https://buy.polar.sh/polar_cl_NhGwPVQgYIbxmg7NK5MDjSxFiaqYhhoP7xu322Sx2zt" target="_blank" rel="noopener noreferrer"><svg class="ico-tick" viewBox="2.95 13.38 94.1 94.1" aria-hidden="true" focusable="false"><defs><linearGradient id="g" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#f7d53e"/><stop offset="1" stop-color="#dcae1c"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4e73a3"/><stop offset="1" stop-color="#7ba3d4"/></linearGradient><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c33a68"/><stop offset="1" stop-color="#e0568a"/></linearGradient></defs><path d="M15.274 46.796L36.000 58.760L84.729 30.624L91.274 58.325L36.000 90.240L8.729 74.497Z" fill="#c33a68"/><path d="M88.572 46.885L36.000 77.240L36.000 90.240L91.274 58.325Z" fill="url(#p)"/><path d="M36.000 77.240L11.432 63.057L8.729 74.497L36.000 90.240Z" fill="url(#b)"/><path d="M15.274 46.796L36.000 58.760L84.729 30.624L88.572 46.885L36.000 77.240L11.432 63.057Z" fill="url(#g)"/></svg> Get DoLadu <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </aside>
+        <h2>Sources</h2><ul class="guide__src"><li><a href="https://docs.blender.org/manual/en/latest/modeling/meshes/editing/mesh/normals.html" target="_blank" rel="noopener noreferrer">Blender manual: normals</a></li></ul>
+    </div>
+</main>
+</div>
+<footer>
+    <div class="foot">
+        <span class="foot__links">
+            <a href="/">Home</a>
+            <a href="/guides/check-mesh-errors.html">Guides</a>
+            <a href="/eula.html">Licence</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/refunds.html">Refunds</a>
+            <a href="/legal.html">Legal</a>
+            <a href="mailto:support@getdoladu.com">Support</a>
+            <a href="https://x.com/DoLaduSoftware" target="_blank" rel="noopener noreferrer" aria-label="DoLadu on X"><svg class="ico-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </span>
+        <a class="foot__copy" href="https://dpysartsev.art/">© 2026 Dmytro Pysartsev — DoLadu</a>
+    </div>
+</footer>
+<button type="button" class="totop" id="totop" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
+<script src="/js/grid.js?v=3"></script>
+<script src="/js/portal.js?v=17"></script>
+</body>
+</html>

@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why a bake comes out wrong, and how to check before you bake", "description": "Skewed normal maps, parts baked onto each other or black spots? Check the low and high poly pair, UVs and cage in DoLadu before any ray is cast.", "url": "https://getdoladu.com/guides/bake-looks-wrong.html", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why a bake comes out wrong, and how to check before you bake", "description": "Skewed normal maps, parts baked onto each other or black spots? Check the low and high poly pair, UVs and cage in DoLadu before any ray is cast.", "url": "https://getdoladu.com/guides/bake-looks-wrong.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Bake looks wrong", "item": "https://getdoladu.com/guides/bake-looks-wrong.html"}]}</script>
 </head>
 <body>
@@ -50,6 +50,8 @@
         <div class="guide__body">
 <h2>Common causes</h2>
 <p>Overlapping UVs or too little padding, hard edges without a UV seam, a high-poly of a different size or unit than the low-poly, a cage that does not reach the high-poly, and rays that find nothing.</p>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--gold"><h3>By hand</h3><p>If the report says the normal map is flat because the high-poly has the same shape as the low-poly, add real detail to the high-poly.</p></div>
 <h2>How to find them in DoLadu</h2>
 <ol>
 <li>Open the <b>BAKE</b> window. <b>CHECK</b> judges every low/high pair, and the UV layout of all groups, before any ray is cast: UV overlap, padding, hard edges, scale, and rays that reach the high-poly.</li>
@@ -58,10 +60,9 @@
 <li><b>SHOW CAGE</b>, <b>SHOW RAYS</b> (green found the high-poly, red missed, amber back face) and <b>SHOW SKEW</b> show the cause on the model. <b>MARK UNCOVERED</b> paints the high-poly pink where the bake cannot reach.</li>
 </ol>
 <figure class="shot"><img src="/guides/img/bake-check-report.jpg" srcset="/guides/img/bake-check-report-1100.webp 1100w, /guides/img/bake-check-report-1700.webp 1700w, /guides/img/bake-check-report.jpg 2704w" sizes="(max-width: 900px) 94vw, 860px" width="2704" height="2071" loading="lazy" decoding="async" alt="DoLadu Bake window after CHECK with groups coloured by state and a report of problems"><figcaption><b>BAKE → CHECK</b>: each group marked blocked or caution, with what to fix first.</figcaption></figure>
-<h2>How to fix</h2>
+<h2>How to fix it in DoLadu</h2>
 <div class="fixbox"><h3>In DoLadu</h3><p><b>AUTO FIT</b> gives each part the smallest cage that reaches its high-poly; <b>PAINT CAGE</b> pushes and pulls it by hand; <b>CLOSE THE PINK</b> raises it over what is missed. Bake in groups: <b>AUTO GROUPS BY NAME</b> pairs Sword_low with Sword_high, so a part never bakes into its neighbour. Fix UV overlap and padding in the UV Editor first.</p></div>
-<div class="fixbox fixbox--gold"><h3>By hand</h3><p>If the report says the normal map is flat because the high-poly has the same shape as the low-poly, add real detail to the high-poly.</p></div>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/uv-overlaps-and-padding.html"><b>UV overlaps and padding</b></a><a href="/guides/directx-vs-opengl-normal-map.html"><b>DirectX or OpenGL normal map</b></a></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/uv-overlaps-and-padding.html"><b>UV overlaps and padding</b></a><a href="/guides/directx-vs-opengl-normal-map.html"><b>DirectX or OpenGL normal map</b></a><a href="/guides/why-is-my-model-black.html"><b>Model is black</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>

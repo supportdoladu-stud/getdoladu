@@ -17,8 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/doladu_mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/doladu_256.png">
-<link rel="stylesheet" href="/css/portal.css?v=47">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Texture sizes in Unreal: power of two, and how to fix a whole folder", "description": "Unreal warns about a texture size or the texture does not stream? Check power-of-two sizes in DoLadu and resize a whole folder.", "url": "https://getdoladu.com/guides/texture-power-of-two.html", "dateModified": "2026-12-10", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
+<link rel="stylesheet" href="/css/portal.css?v=51">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Texture sizes in Unreal: power of two, and how to fix a whole folder", "description": "Unreal warns about a texture size or the texture does not stream? Check power-of-two sizes in DoLadu and resize a whole folder.", "url": "https://getdoladu.com/guides/texture-power-of-two.html", "dateModified": "2026-12-31", "inLanguage": "en", "author": {"@type": "Person", "name": "Dmytro Pysartsev"}, "publisher": {"@type": "Organization", "name": "DoLadu", "url": "https://getdoladu.com/"}, "about": {"@type": "SoftwareApplication", "name": "DoLadu", "operatingSystem": "Windows", "applicationCategory": "DesignApplication"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DoLadu", "item": "https://getdoladu.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://getdoladu.com/guides/check-mesh-errors.html"}, {"@type": "ListItem", "position": 3, "name": "Texture sizes (power of two)", "item": "https://getdoladu.com/guides/texture-power-of-two.html"}]}</script>
 </head>
 <body>
@@ -50,6 +50,8 @@
         <div class="guide__body">
 <h2>Why size matters</h2>
 <p>For streaming, Unreal needs power-of-two sizes (512, 1024, 2048, 4096). A non-power-of-two texture imports without mip maps by default. The top level also has to be a multiple of 4 for compression. Documentation pages differ in how strictly they say it, so check your engine version.</p>
+<h2>How to fix it by hand</h2>
+<div class="fixbox fixbox--teal"><h3>In Unreal</h3><p>If you must keep an odd size, change <b>Mip Gen Settings</b> in the texture editor. It still will not stream.</p></div>
 <h2>How to find them in DoLadu</h2>
 <ol>
 <li>Select a texture: the Inspector report lists resolution and a <b>power-of-two</b> check, and notes sizes that are not a multiple of 4.</li>
@@ -57,10 +59,9 @@
 <li>A memory view: <b>UE TOOLS → TEXTURE VRAM BUDGET</b> shows textures against a budget you set.</li>
 </ol>
 <figure class="shot"><img src="/guides/img/texture-standardizer-preview.jpg" srcset="/guides/img/texture-standardizer-preview-1100.webp 1100w, /guides/img/texture-standardizer-preview-1700.webp 1700w, /guides/img/texture-standardizer-preview.jpg 3826w" sizes="(max-width: 900px) 94vw, 860px" width="3826" height="2073" loading="lazy" decoding="async" alt="DoLadu Texture Standardizer preview listing textures that need resizing with old and new sizes and a size delta"><figcaption><b>Texture Resolution Standardizer → PREVIEW</b>: what would be resized, from which size to which, and how the folder's weight changes. No changes made.</figcaption></figure>
-<h2>How to fix</h2>
+<h2>How to fix it in DoLadu</h2>
 <div class="fixbox"><h3>In DoLadu</h3><p><b>Texture Resolution Standardizer → APPLY</b> resizes in place to power of two, up to the maximum size you set on the card. With <b>Backup originals</b> on, copies go to <b>_originals_backup/</b>, and the batch can be undone. The FILE SIZE card also has <b>RESIZE</b> for a texture that is not a power of two.</p></div>
-<div class="fixbox fixbox--teal"><h3>In Unreal</h3><p>If you must keep an odd size, change <b>Mip Gen Settings</b> in the texture editor. It still will not stream.</p></div>
-        <h2>Related</h2><div class="guide__cards"><a href="/guides/directx-vs-opengl-normal-map.html"><b>DirectX or OpenGL normal map</b><span>DirectX or OpenGL normal map (keep normal maps lossless too)</span></a></div>
+        <h2>Related</h2><div class="guide__cards"><a href="/guides/directx-vs-opengl-normal-map.html"><b>DirectX or OpenGL normal map</b><span>DirectX or OpenGL normal map (keep normal maps lossless too)</span></a><a href="/guides/missing-or-pink-textures.html"><b>Missing or pink textures</b></a></div>
         </div>
         <aside class="guide__cta">
             <h2>Check your own model</h2>
