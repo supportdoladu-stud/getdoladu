@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test files: check DoLadu against Maya yourself | DoLadu</title>
-<meta name="description" content="Download a real test mesh and two scripts, then repeat the DoLadu and Maya comparison: error counts, reading speed and where Maya is faster.">
+<meta name="description" content="Download a real test mesh and two scripts, then repeat the DoLadu and Maya comparison: error counts, reading speed and check times.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://getdoladu.com/test-files/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getdoladu.com/test-files/">
 <meta property="og:title" content="Test files: check DoLadu against Maya yourself">
-<meta property="og:description" content="Download a real test mesh and two scripts, then repeat the DoLadu and Maya comparison: error counts, reading speed and where Maya is faster.">
+<meta property="og:description" content="Download a real test mesh and two scripts, then repeat the DoLadu and Maya comparison: error counts, reading speed and check times.">
 <meta property="og:image" content="https://getdoladu.com/assets/og-doladu-v2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@DoLaduSoftware">
@@ -45,7 +45,7 @@
         <p class="kicker kicker--ok">Test files</p>
         <h1 class="guide__h1">Check DoLadu’s numbers yourself</h1>
         <div class="guide__body">
-<p>A real production mesh (part of a character crown, exported from Maya), and two small scripts that make harder tests out of it. Everything below was measured on 2026-12-29 with DoLadu 1.05b and Maya 2026, and you can repeat it.</p>
+<p>A real production mesh (part of a character crown, exported from Maya), a small script that makes harder tests out of it, and two scripts for Maya. Everything below was measured on 2026-12-31 with DoLadu 1.05b (the build of that day) and Maya 2026, and you can repeat it.</p>
 <p>Two different things are measured, and they are kept apart:</p>
 <ul><li><b>Reading</b> - from the file on disk to a mesh in memory.</li><li><b>Finding errors</b> - the checks that run on that mesh.</li></ul>
 <p><a class="btn btn--primary btn--big" href="doladu-test-crown.zip" download>Download the test files (ZIP)</a></p>
@@ -62,22 +62,25 @@ python make_test_files.py heavy      (also Crown_x256.obj)</pre>
 <p>One difference: on x256 DoLadu also marks 153 faces as zero-area, and Maya marks none. They are strips so thin (0.000004 - 0.000008 units) that a game engine, which stores positions as 32-bit floats, keeps them flat. Maya was asked for area alone. Different rules, no mistake on either side.</p>
 <p><b>known_errors.obj</b> - the faults are known, because they were put there:</p>
 <div class="tbl"><table><tr><th>Fault</th><th>Right answer</th><th>DoLadu</th><th>Maya 2026 (the commands in maya_side.py)</th></tr><tr><td>Non-manifold edges</td><td>1</td><td>1</td><td>9 *</td></tr><tr><td>Non-manifold vertices</td><td>3</td><td>3</td><td>11 *</td></tr><tr><td>Open edges</td><td>41</td><td>41</td><td>49 *</td></tr><tr><td>N-gons</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Zero-area faces</td><td>1</td><td>1</td><td>1</td></tr><tr><td>Face written twice</td><td>2 faces</td><td>2 (and the same 2 as overlapping)</td><td>1 lamina face</td></tr><tr><td>Inverted face</td><td>1</td><td>1</td><td>not named *</td></tr><tr><td>Faces crossing each other</td><td>2</td><td>2</td><td>not in these commands</td></tr><tr><td>T-junction</td><td>1</td><td>1</td><td>not in these commands</td></tr><tr><td>Face with no UV area</td><td>1</td><td>1</td><td>not in these commands</td></tr><tr><td>Face mirrored in UV</td><td>1</td><td>1</td><td>not in these commands</td></tr></table></div>
-<p>\* Not an error in Maya. It also counts the 4 edges around an inverted face and the 4 edges of a doubled face as non-manifold, and as border. DoLadu names the cause instead: "inverted", "duplicate". Maya has other tools for some of the last rows; they are not part of this test.</p>
+<p>* Not an error in Maya. It also counts the 4 edges around an inverted face and the 4 edges of a doubled face as non-manifold, and as border. DoLadu names the cause instead: "inverted", "duplicate". Maya has other tools for some of the last rows; they are not part of this test.</p>
 <h2>2. How fast is the file read?</h2>
-<div class="tbl"><table><tr><th>File</th><th>Maya 2026 import</th><th>DoLadu</th><th></th></tr><tr><td>Crown_low</td><td>0.080 s</td><td>0.013 s</td><td>6x</td></tr><tr><td>Crown_x16</td><td>0.80 s</td><td>0.079 s</td><td>10x</td></tr><tr><td>Crown_x64</td><td>3.22 s</td><td>0.46 s</td><td>7x</td></tr><tr><td>Crown_x256</td><td>13.9 s</td><td>2.2 s</td><td>6x</td></tr></table></div>
+<div class="tbl"><table><tr><th>File</th><th>Maya 2026 import</th><th>DoLadu</th><th></th></tr><tr><td>Crown_low</td><td>0.068 s</td><td>0.008 s</td><td>8x</td></tr><tr><td>Crown_x16</td><td>0.63 s</td><td>0.069 s</td><td>9x</td></tr><tr><td>Crown_x64</td><td>2.6 s</td><td>0.42 s</td><td>6x</td></tr><tr><td>Crown_x256</td><td>10.9 s</td><td>1.6 s</td><td>6x</td></tr></table></div>
 <p>On a light model nobody feels the difference. On a heavy one you do. Maya builds a scene you can edit while it imports; DoLadu builds a mesh to look at and check. The start of Maya (about 5 s) is not counted.</p>
 <h2>3. How fast are the same checks?</h2>
-<p>N-gons, zero-area faces, border edges, non-manifold edges - the mesh is already in memory:</p>
-<div class="tbl"><table><tr><th>File</th><th>Maya 2026</th><th>DoLadu's engine</th></tr><tr><td>Crown_low</td><td>0.004 s</td><td>0.004 s</td></tr><tr><td>Crown_x16</td><td>0.053 s</td><td>0.063 s</td></tr><tr><td>Crown_x64</td><td>0.22 s</td><td>0.28 s</td></tr><tr><td>Crown_x256</td><td>0.88 s</td><td>1.06 s</td></tr></table></div>
-<p><b>No win here: Maya is as fast or a little faster.</b> (Its column also has lamina faces and non-manifold vertices.) Reading and these checks together are still 4 - 6 times faster in DoLadu, because of the reading.</p>
+<p>The mesh is already in memory, and both programs run the same checks. Two sets, a small one and a fuller one.</p>
+<p><b>Four checks</b> - N-gons, zero-area faces, border edges, non-manifold edges:</p>
+<div class="tbl"><table><tr><th>File</th><th>Maya 2026</th><th>DoLadu's engine</th><th></th></tr><tr><td>Crown_low</td><td>0.003 s</td><td>0.002 s</td><td>DoLadu 1.6x</td></tr><tr><td>Crown_x16</td><td>0.041 s</td><td>0.025 s</td><td>DoLadu 1.6x</td></tr><tr><td>Crown_x64</td><td>0.17 s</td><td>0.074 s</td><td>DoLadu 2.3x</td></tr><tr><td>Crown_x256</td><td>0.65 s</td><td>0.23 s</td><td>DoLadu 2.8x</td></tr></table></div>
+<p><b>Six checks</b> - the same four, non-manifold vertices and doubled (lamina) faces:</p>
+<div class="tbl"><table><tr><th>File</th><th>Maya 2026</th><th>DoLadu's engine</th><th></th></tr><tr><td>Crown_low</td><td>0.004 s</td><td>0.003 s</td><td>level</td></tr><tr><td>Crown_x16</td><td>0.044 s</td><td>0.044 s</td><td>level</td></tr><tr><td>Crown_x64</td><td>0.20 s</td><td>0.13 s</td><td>DoLadu 1.5x</td></tr><tr><td>Crown_x256</td><td>0.72 s</td><td>0.40 s</td><td>DoLadu 1.8x</td></tr></table></div>
+<p>Up to a few hundred thousand faces both programs answer at once and nobody feels a difference. On a million faces and more DoLadu is ahead. What you do feel is reading and checking together: 5 - 7 times faster in DoLadu with either set, and that is mostly the reading.</p>
 <h2>4. When does DoLadu's full ERRORS list appear?</h2>
 <p>DoLadu does not stop at those checks. It also looks for inverted faces, overlapping, non-planar and crossing faces, slivers, T-junctions and UV faults, and prepares them to be shown on the model. That takes longer. From opening the file in the 3D View:</p>
-<div class="tbl"><table><tr><th>File</th><th>The model is ready to be drawn</th><th>The full ERRORS list is ready</th></tr><tr><td>Crown_low</td><td>0.07 s</td><td>0.3 s</td></tr><tr><td>Crown_x16</td><td>0.5 s</td><td>2.5 s</td></tr><tr><td>Crown_x64</td><td>0.9 s</td><td>7.5 s **</td></tr><tr><td>Crown_x256</td><td>3.4 s</td><td>36 s **</td></tr></table></div>
-<p>The list is made in the background. These four rows were taken before the last speed-up of the checks, so the current version should not be slower.</p>
+<div class="tbl"><table><tr><th>File</th><th>The model is ready to be drawn</th><th>The full ERRORS list, first time</th><th>The same file opened again</th></tr><tr><td>Crown_low</td><td>0.05 s</td><td>0.35 s</td><td>0.1 s</td></tr><tr><td>Crown_x16</td><td>0.3 s</td><td>1.8 s</td><td>0.7 s</td></tr><tr><td>Crown_x64</td><td>0.9 s</td><td>4.7 s **</td><td>2.6 s</td></tr><tr><td>Crown_x256</td><td>3.3 s</td><td>19 s **</td><td>8 s</td></tr></table></div>
+<p>The list is made in the background, you can already turn the model. DoLadu keeps the answer of a file, so the second time is shorter, until the file changes.</p>
 <p>** Over 500,000 faces DoLadu does not run crossing faces, slivers, T-junctions and the UV rows (MORE CHECKS), and says so in the list.</p>
 <h2>Repeat it</h2>
-<ol><li><code>python make_test_files.py</code></li><li>Maya: <code>mayapy maya_side.py Crown_low.obj known_errors.obj Crown_x16.obj Crown_x64.obj</code> - look for the lines that start with RESULT. Nothing is saved.</li><li>DoLadu: open the same files, 3D View &gt; ERRORS, and compare the counts. The times of section 4 on the heavy files can be checked with a stopwatch. The times of sections 2 and 3 were taken inside DoLadu's own code, so you cannot repeat DoLadu's side of them exactly.</li></ol>
-<p>Middle value of 3 - 7 runs, one program at a time (DoLadu on x256, and all of section 4: one run). Windows 11, Intel Core i9-13900HX, 64 GB. The files had been read before, so the disk is not in the numbers. DoLadu was timed from its source code, not from the installed app. Your machine and your files will differ: the same laptop out of its performance mode is 2 - 3 times slower.</p>
+<ol><li><code>python make_test_files.py</code></li><li>The counts: <code>mayapy maya_side.py Crown_low.obj known_errors.obj Crown_x16.obj Crown_x64.obj</code> - look for the lines that start with RESULT.</li><li>Maya's times: <code>mayapy maya_checks.py Crown_low.obj Crown_x16.obj Crown_x64.obj</code> - it times the two sets of checks. Neither script saves anything.</li><li>DoLadu: open the same files, 3D View &gt; ERRORS, and compare the counts. The times of section 4 on the heavy files can be checked with a stopwatch. The times of sections 2 and 3 were taken inside DoLadu's own code, so you cannot repeat DoLadu's side of them exactly.</li></ol>
+<p>Middle values of several runs, one program at a time and nothing else running (Maya on x256 and all of section 4: two runs). Maya was measured three times that day, and its fastest round is the one in the tables. Windows 11, Intel Core i9-13900HX, 64 GB. The files had been read before, so the disk is not in the numbers. DoLadu was timed from its source code, not from the installed app. Your machine and your files will differ: the same laptop out of its performance mode is 2 - 3 times slower.</p>
 <h2>Terms of use</h2>
 <p>Crown_low.obj, and the files made from it, are provided only for testing: to check DoLadu's results and compare them with other programs. No other use and no redistribution.</p>
         </div>
