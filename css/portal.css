@@ -1247,6 +1247,7 @@ body{ overflow-x:clip; }
 /* ---------- Значок X (бере колір посилання) ---------- */
 .ico-x{ width:1.15em; height:1.15em; fill:currentColor; display:inline-block; vertical-align:-0.18em; }
 .topnav a .ico-x, .foot__links a .ico-x{ width:14px; height:14px; vertical-align:-3px; }
+.foot__social{ display:inline-flex; gap:24px; }
 
 /* ---------- Кнопки Get DoLadu: овал + золота галочка ---------- */
 .btn--primary{ border-radius:999px; }
